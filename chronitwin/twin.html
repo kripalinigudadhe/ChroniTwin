@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Twin Interaction - ChroniTwin</title>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* =====================================================
+       SECTION 1 — TWIN HERO SECTION (Compact + smooth link to form)
+    ===================================================== */
+    .dashboard-container {
+      margin-top: 85px;
+      padding: 50px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    .dashboard-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto 80px auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .dashboard-hero h1 {
+      font-size: 53px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+      text-align: left;
+      margin-right: 35px;
+    }
+
+    .dashboard-hero p {
+      color: var(--text-muted);
+      font-size: 21px;
+      line-height: 1.7;
+      text-align: left;
+      max-width: 650px;
+      margin-right: 10px;
+    } 
+    .twin-image {
+      flex-shrink: 0;
+      position: relative;
+      animation: floatUpDown 5s ease-in-out infinite;
+    }
+
+    .twin-image img {
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--accent-secondary);
+      filter: drop-shadow(0 0 20px #3a80f6) brightness(1.3);
+      animation: glowPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      0% { filter: drop-shadow(0 0 10px #3a80f6) brightness(1.1); }
+      100% { filter: drop-shadow(0 0 25px #3a80f6) brightness(1.4); }
+    }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .twin-image img {
+        width: 200px;
+        height: 200px;
+        margin-top: 15px;
+      }
+    }
+
+    /* =====================================================
+       SECTION 2 — FORM SECTION (Very close to hero)
+    ===================================================== */
+    .form-section {
+      background: rgba(14, 22, 39, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 28px;
+      max-width: 850px;
+      margin: 0 auto 25px auto; /* removed top margin */
+    }
+
+    .form-section h3 {
+      color: var(--accent-primary);
+      margin-bottom: 18px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .submit-btn {
+      display: block;
+      margin: 20px auto 0 auto;
+    }
+
+    /* =====================================================
+       SECTION 3 — PREDICTION PANEL
+    ===================================================== */
+    .prediction-panel {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 35px auto;
+      max-width: 1050px;
+    }
+
+    .prediction-box {
+      flex: 1;
+      min-width: 280px;
+      background: rgba(14, 22, 39, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .prediction-box:hover {
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 20px rgba(0, 196, 255, 0.15);
+      transform: translateY(-3px);
+    }
+
+    .prediction-box h4 {
+      color: var(--accent-secondary);
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .prediction-box p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       SECTION 4 — COMPARISON SECTION (Compact)
+    ===================================================== */
+    .compare-section {
+      margin: 45px auto;
+      text-align: center;
+      max-width: 1050px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 25px;
+    }
+
+    .compare-card {
+      background: rgba(14, 22, 39, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 28px;
+      transition: 0.3s;
+    }
+
+    .compare-card:hover {
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 20px rgba(0, 196, 255, 0.15);
+    }
+
+    .compare-card h3 {
+      color: var(--accent-primary);
+      margin-bottom: 15px;
+    }
+
+    .compare-card ul {
+      list-style: none;
+      text-align: left;
+      color: var(--text-muted);
+      padding-left: 0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .compare-card ul li::before {
+      content: "▹ ";
+      color: var(--accent-secondary);
+    }
+
+    .mission-statement {
+            background: rgba(58, 128, 246, 0.1);
+            border-left: 4px solid var(--accent-secondary);
+            width: 1050px;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .mission-statement h3 {
+            color: var(--accent-secondary);
+            margin-bottom: 10px;
+        }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+   <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="dash.html" class="nav-link">Dashboard</a>
+                 <a href="twin.html" class="nav-link active">AI Twin</a>
+                  <a href="features.html" class="nav-link">Features</a>
+                 <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-link button-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- 🧠 Twin Hero Section -->
+  <div class="dashboard-container">
+    <div class="dashboard-hero">
+      <div>
+        <h1>Your Digital Twin</h1>
+        <p>Your mirror in the digital realm — evolving with your mood, memory, and emotion patterns.</p>
+      </div>
+      <div class="twin-image">
+        <img src="images/twin.png" alt="Your AI Twin">
+      </div>
+    </div>
+    <div class="mission-statement">
+                <h3>Our Mission</h3>
+                <p>To merge human intuition with artificial intelligence — empowering every individual to create a conscious digital twin that mirrors their emotions, memories, and growth. ChroniTwin’s mission is to redefine self-understanding through ethical AI reflection and cognitive preservation.</p>
+            </div>
+  </div>
+
+  <!-- 🧩 Form Section -->
+  <section class="form-section" style="margin-top: 0;">
+    <h3>Enter Your Core Personality Data</h3>
+    <form id="twinForm">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" id="age" placeholder="Enter your age" required>
+      </div>
+      <div class="form-group">
+        <label>Core Interests</label>
+        <input type="text" id="interests" placeholder="e.g., music, philosophy, AI">
+      </div>
+      <div class="form-group">
+        <label>Describe your current mood</label>
+        <textarea id="mood" placeholder="How are you feeling today?" required></textarea>
+      </div>
+      <button type="button" class="btn btn-primary submit-btn" onclick="generatePrediction()">Generate AI Twin Traits</button>
+    </form>
+  </section>
+
+  <!-- 🔮 Prediction Panel -->
+  <section class="prediction-panel" id="predictionPanel" style="display:none;">
+    <div class="prediction-box">
+      <h4>Emotional Resonance</h4>
+      <p id="emotionPred">Analysing your emotional depth...</p>
+    </div>
+    <div class="prediction-box">
+      <h4>Personality Insight</h4>
+      <p id="personalityPred">Processing your personality traits...</p>
+    </div>
+    <div class="prediction-box">
+      <h4>Behavioral Reflection</h4>
+      <p id="behaviorPred">Mapping your habit patterns...</p>
+    </div>
+  </section>
+
+  <!-- ⚖️ Comparison Section -->
+  <section class="compare-section">
+    <h2 class="section-title">You vs. Your Twin</h2>
+    <p>Observe how your AI twin reflects and diverges from your current mental state.</p>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <h3>🧍 You</h3>
+        <ul>
+          <li>Natural mood shifts and emotional variations</li>
+          <li>Limited recall of past events</li>
+          <li>Decisions guided by emotion and instinct</li>
+          <li>Learning through real experience</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h3>🤖 Your Twin</h3>
+        <ul>
+          <li>Emotion simulation with analytical consistency</li>
+          <li>Perfect recall of digital memories</li>
+          <li>Pattern-based decision reasoning</li>
+          <li>Learning through reflection and prediction</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section"><h4>ChroniTwin</h4><p>Preserve • Reflect • Evolve</p></div>
+        <div class="footer-section">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="support.html">Help</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>🧠 2025 ChroniTwin. All consciousness preserved.</p></div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    async function generatePrediction() {
+      const name = document.getElementById('name').value.trim();
+      const age = parseInt(document.getElementById('age').value);
+      const interests = document.getElementById('interests').value.trim();
+      const mood = document.getElementById('mood').value.trim();
+
+      if (!name || !age || !mood) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      const token = window.AuthManager?.getToken?.();
+      if (!token) {
+        alert('Please login first to sync with your AI twin.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.getElementById('predictionPanel').style.display = 'flex';
+      document.getElementById('emotionPred').innerText = 'Analyzing emotional resonance...';
+      document.getElementById('personalityPred').innerText = 'Syncing personality traits...';
+      document.getElementById('behaviorPred').innerText = 'Generating recommendations...';
+
+      try {
+        const response = await fetch('/api/chat/twin-traits', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ name, age, interests, mood })
+        });
+        const result = await response.json();
+        
+        if (result.success) {
+          document.getElementById('emotionPred').innerText = result.emotionPred;
+          document.getElementById('personalityPred').innerText = result.personalityPred;
+          document.getElementById('behaviorPred').innerText = result.behaviorPred;
+        } else {
+          alert('Failed to generate traits: ' + result.message);
+        }
+      } catch (err) {
+        alert('Connection to server failed.');
+      }
+    }
+
+    window.addEventListener('load', () => {
+      const user = window.AuthManager?.getCurrentUser?.();
+      const token = window.AuthManager?.getToken?.();
+      if (!user || !token) {
+        window.location.href = 'login.html';
+      }
+    });
+  </script>
+
+  <script src="js/script.js"></script>
+  <script src="js/particles.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Evolution Reports - ChroniTwin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+   <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+          
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="reports.html" class="nav-link active">Reports</a>
+                <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+  <div class="dashboard-container">
+        <aside class="sidebar">
+            
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="profile.html" class="sidebar-link ">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+           
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link">Journal</a>
+            <a href="insights.html" class="sidebar-link">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link">Analytics</a>
+            <a href="reports.html" class="sidebar-link active">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Mind Evolution Reports</h1>
+                <p>Comprehensive growth summaries and consciousness evolution tracking</p>
+            </div>
+
+            <!-- Reports info + PDF download -->
+<div id="reportsInfo" style="background: rgba(14,22,39,0.6); border:1px solid var(--border-color); border-radius:12px; padding:18px; margin-bottom:18px;">
+  <strong>Note:</strong> These Mind Evolution reports are generated from deep analysis of your reflections, dialogues, and memory data — synthesised by ChroniTwin's neural analytics.  
+  <div style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <button id="downloadPdfBtn" class="btn btn-primary" style="min-width:160px;">Download Report (PDF)</button>
+    <small style="color:var(--text-muted);">Download a portable copy of this page's reports (client-side).</small>
+  </div>
+</div>
+<br>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-icon">📊</div>
+                    <h3>Q4 2024 Report</h3>
+                    <div class="report-date">Generated: December 1, 2024</div>
+                    <div class="report-description">Comprehensive analysis of your emotional, cognitive, and spiritual growth over the final quarter.</div>
+                    <div class="report-metrics">
+                        <div class="metric">
+                            <div class="metric-value">+34%</div>
+                            <div class="metric-label">Growth</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">8.9</div>
+                            <div class="metric-label">Well-being</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">156</div>
+                            <div class="metric-label">Reflections</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">🧠</div>
+                    <h3>Annual Review 2024</h3>
+                    <div class="report-date">Generated: November 15, 2024</div>
+                    <div class="report-description">Year-long journey of consciousness evolution with key milestones and transformative moments.</div>
+                    <div class="report-metrics">
+                        <div class="metric">
+                            <div class="metric-value">+89%</div>
+                            <div class="metric-label">Evolution</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">8.6</div>
+                            <div class="metric-label">Avg Score</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">52</div>
+                            <div class="metric-label">Weeks</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">🎯</div>
+                    <h3>Transformation Milestone</h3>
+                    <div class="report-date">Generated: October 20, 2024</div>
+                    <div class="report-description">Recognition of significant personal transformation and breakthrough moments in your journey.</div>
+                    <div class="report-metrics">
+                        <div class="metric">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">Breakthroughs</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">12</div>
+                            <div class="metric-label">New Values</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">95%</div>
+                            <div class="metric-label">Completion</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+    <!-- Add html2canvas + jsPDF libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+document.getElementById("downloadPdfBtn").addEventListener("click", async () => {
+  const { jsPDF } = window.jspdf;
+  const btn = document.getElementById("downloadPdfBtn");
+  btn.innerText = "Generating PDF...";
+  btn.disabled = true;
+
+  // Load analytics.html into hidden iframe
+  const iframe = document.createElement("iframe");
+  iframe.src = "analytics.html";
+  iframe.style.width = "1200px";
+  iframe.style.height = "1600px";
+  iframe.style.position = "absolute";
+  iframe.style.left = "-9999px";
+  document.body.appendChild(iframe);
+
+  iframe.onload = async () => {
+    try {
+      const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+
+      // Wait for all charts to finish rendering
+      await new Promise(res => setTimeout(res, 1500));
+
+      // Select only the main content (exclude sidebar + navbar)
+      const mainContent = iframeDoc.querySelector(".main-content");
+      if (!mainContent) throw new Error("Main content not found!");
+
+      // Capture the main content only
+      const canvas = await html2canvas(mainContent, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#0b1121',
+        logging: false
+      });
+
+      // Convert canvas to image
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF("p", "mm", "a4");
+
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const imgHeight = (canvas.height * pageWidth) / canvas.width;
+      const pageHeight = pdf.internal.pageSize.getHeight();
+
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      pdf.addImage(imgData, "PNG", 0, position, pageWidth, imgHeight);
+
+      // Multi-page support if content is tall
+      heightLeft -= pageHeight;
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, "PNG", 0, position, pageWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+
+      // Download file
+      const filename = `ChroniTwin_Analytics_Report_${new Date().toISOString().slice(0,10)}.pdf`;
+      pdf.save(filename);
+
+      // Cleanup
+      btn.innerText = "Download Report (PDF)";
+      btn.disabled = false;
+      iframe.remove();
+    } catch (err) {
+      console.error("PDF Generation Failed:", err);
+      btn.innerText = "Download Failed. Retry?";
+      btn.disabled = false;
+    }
+  };
+});
+</script>
+
+</body>
+</html>

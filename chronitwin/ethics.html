@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethical AI Policy - ChroniTwin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .ethics-container {
+            margin-top: 80px;
+            padding: 60px 20px;
+        }
+
+        .ethics-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .ethics-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .ethics-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .ethics-section {
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ethics-section::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 196, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: 0;
+        }
+
+        .ethics-section:hover::before {
+            left: 100%;
+        }
+
+        .ethics-section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ethics-section h2 {
+            color: var(--accent-primary);
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+
+        .ethics-section h3 {
+            color: var(--accent-secondary);
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+
+        .ethics-section p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .principle-box {
+            background: rgba(58, 128, 246, 0.1);
+            border-left: 4px solid var(--accent-secondary);
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .principle-title {
+            color: var(--accent-secondary);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="dash.html" class="nav-link">Dashboard</a>
+                  <a href="ethics.html" class="nav-link active">Ethics</a>
+                  <a href="features.html" class="nav-link">Features</a>
+                 <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-link button-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="ethics-container">
+        <div class="ethics-header">
+            <h1>Ethical AI Policy</h1>
+            <p style="color: var(--text-muted); font-size: 18px;">Transparent ethical guidelines for consciousness preservation</p>
+        </div>
+
+        <div class="ethics-content">
+            <div class="ethics-section">
+                <h2>Our Ethical Foundation</h2>
+                <p>ChroniTwin operates under a comprehensive ethical framework designed to protect human dignity, autonomy, and consciousness. We believe that AI technology serving consciousness preservation must be held to the highest ethical standards.</p>
+            </div>
+ <section class="page-section" style="margin-top: 0;">
+    <div class="section-container">
+      <div class="page-header">
+        <h1>Ethical Identity Control</h1>
+        <p>Maintain control of your digital consciousness — privacy, consent, and memory autonomy.</p>
+      </div>
+
+      <div class="section-content">
+        <h3>Memory Editing Controls</h3>
+        <p>Choose which memories your AI twin retains or forgets. You maintain ownership and control over every stored emotion and reflection.</p>
+
+        <h3>Privacy Encryption</h3>
+        <p>Your data is encrypted with personal keys, ensuring that your identity model remains secure, accessible only to you.</p>
+
+        <h3>Consent-Based Sharing</h3>
+        <p>Control when and what aspects of your AI twin can be shared — from private research participation to comparative identity studies.</p>
+
+        <div class="form-buttons">
+          <a href="#" class="btn btn-secondary">Manage Permissions</a>
+          <a href="#" class="btn btn-primary">Secure Backup</a>
+        </div>
+      </div>
+    </div>
+  </section>
+            <div class="ethics-section">
+                <h2>Core Ethical Principles</h2>
+                
+                <div class="principle-box">
+                    <div class="principle-title">1. Human Autonomy</div>
+                    <p>Users maintain complete control over their consciousness data. The AI twin is a tool for self-reflection, never a replacement for human decision-making or agency.</p>
+                </div>
+
+                <div class="principle-box">
+                    <div class="principle-title">2. Transparency</div>
+                    <p>All AI decisions, algorithms, and data processing methods are explainable and transparent. Users understand why their twin provides specific insights.</p>
+                </div>
+
+                <div class="principle-box">
+                    <div class="principle-title">3. Justice & Fairness</div>
+                    <p>Our AI is regularly audited for bias. We actively work to ensure that the system treats all users fairly regardless of background, identity, or circumstances.</p>
+                </div>
+
+                <div class="principle-box">
+                    <div class="principle-title">4. Privacy as Human Right</div>
+                    <p>Privacy isn't a feature—it's a fundamental human right. Your consciousness data belongs to you alone, and we are stewards, not owners.</p>
+                </div>
+
+                <div class="principle-box">
+                    <div class="principle-title">5. No Exploitation</div>
+                    <p>We never exploit, sell, or commercialize your consciousness data. Your mind is not a commodity.</p>
+                </div>
+            </div>
+
+
+
+            <div class="ethics-section">
+                <h2>AI Development Standards</h2>
+                <h3>Training & Data</h3>
+                <ul>
+                    <li>No training on user data without explicit informed consent</li>
+                    <li>Regular bias testing and mitigation</li>
+                    <li>Third-party algorithm audits quarterly</li>
+                    <li>User data never used to train competing commercial models</li>
+                </ul>
+
+                <h3>Deployment Responsibility</h3>
+                <ul>
+                    <li>Risk assessment before any new feature release</li>
+                    <li>User notification of algorithm changes</li>
+                    <li>Ability to opt-out of any AI analysis</li>
+                    <li>Regular ethics review board meetings</li>
+                </ul>
+
+                <h3>Accountability</h3>
+                <ul>
+                    <li>Clear procedures for handling ethical violations</li>
+                    <li>User ombudsman for complaints</li>
+                    <li>Annual public ethics report</li>
+                    <li>Collaboration with external ethicists and academics</li>
+                </ul>
+            </div>
+
+
+            <div class="ethics-section">
+                <h2>Report Ethical Concerns</h2>
+                <p>If you have concerns about ChroniTwin's ethical practices, contact our Ethics Board at <strong>ethics@ChroniTwin.ai</strong>. All reports are taken seriously and investigated thoroughly.</p>
+            </div>
+        </div>
+    </div>
+
+        <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>ChroniTwin</h4>
+                    <p>Preserve, Reflect, Evolve</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="ethics.html">Ethics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="support.html">Help</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>🧠 2025 ChroniTwin. All consciousness preserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+</body>
+</html>

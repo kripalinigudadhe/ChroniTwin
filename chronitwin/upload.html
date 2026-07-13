@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Memory - ChroniTwin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+   <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style> 
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="upload.html" class="nav-link active">Upload</a>
+                <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="profile.html" class="sidebar-link ">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link active">Memory Vault</a>
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link">Journal</a>
+            <a href="insights.html" class="sidebar-link">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link">Analytics</a>
+            <a href="reports.html" class="sidebar-link">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Upload Memory</h1>
+                <p>Add a precious moment to your memory vault</p>
+            </div>
+
+            <div class="upload-form-wrapper">
+                <form id="uploadForm">
+                    <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-text">Click to upload or drag and drop</div>
+                        <div class="upload-hint">Supports images, videos, and audio files</div>
+                        <input type="file" id="fileInput" style="display: none;" accept="image/*,video/*,audio/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Memory Title</label>
+                        <input type="text" placeholder="Give this memory a name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Memory Type</label>
+                        <select required>
+                            <option>Select type...</option>
+                            <option>Photo</option>
+                            <option>Video</option>
+                            <option>Audio</option>
+                            <option>Story</option>
+                            <option>Achievement</option>
+                            <option>Moment</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea placeholder="Describe the story and emotions behind this memory..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tags (comma separated)</label>
+                        <input type="text" placeholder="family, celebration, growth...">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">Save Memory</button>
+                        <button type="reset" class="cancel-btn">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+   
+    <script src="js/script.js"></script>
+<script src="js/particles.js"></script>
+<script>
+    function logout() {
+        window.AuthManager.logout();
+        window.location.href = 'index.html';
+    }
+
+    const fileInput = document.getElementById('fileInput');
+    const uploadForm = document.getElementById('uploadForm');
+
+    uploadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const title = uploadForm.querySelector('input[placeholder="Give this memory a name"]').value.trim();
+        const date = uploadForm.querySelector('input[type="date"]').value;
+        const type = uploadForm.querySelector('select').value;
+        const description = uploadForm.querySelector('textarea').value.trim();
+        const tags = uploadForm.querySelector('input[placeholder="family, celebration, growth..."]').value;
+
+        const file = fileInput.files[0];
+
+        if (!file) {
+            alert("Please upload an image or media file.");
+            return;
+        }
+
+        // Convert file to Base64
+        const toBase64 = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+        });
+
+        const fileBase64 = await toBase64(file);
+
+        // Create memory object
+        const newMemory = {
+            title,
+            date,
+            type,
+            description,
+            tags,
+            fileBase64,
+        };
+
+        const token = window.AuthManager?.getToken?.();
+        if (!token) {
+            alert("Please login first.");
+            window.location.href = 'login.html';
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/memories', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(newMemory)
+            });
+            const result = await response.json();
+            
+            if (result.success) {
+                alert('✅ Memory saved to your vault!');
+                uploadForm.reset();
+                window.location.href = 'memory-vault.html'; // Redirect to vault after saving
+            } else {
+                alert('Error saving memory: ' + result.message);
+            }
+        } catch (err) {
+            alert('Server connection failed.');
+        }
+    });
+
+    const uploadZone = document.querySelector('.upload-zone');
+    uploadZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadZone.style.borderColor = 'var(--accent-secondary)';
+        uploadZone.style.background = 'rgba(58, 128, 246, 0.2)';
+    });
+
+    uploadZone.addEventListener('dragleave', () => {
+        uploadZone.style.borderColor = 'var(--border-color)';
+        uploadZone.style.background = 'rgba(58, 128, 246, 0.05)';
+    });
+
+    uploadZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadZone.style.borderColor = 'var(--border-color)';
+        uploadZone.style.background = 'rgba(58, 128, 246, 0.05)';
+        fileInput.files = e.dataTransfer.files;
+    });
+
+    window.addEventListener('load', () => {
+        const user = window.AuthManager?.getCurrentUser?.();
+        if (!user) window.location.href = 'login.html';
+    });
+</script>
+
+</body>
+</html>

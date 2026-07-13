@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile - ChroniTwin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 0;
+            min-height: 100vh;
+            margin-top: 0;
+        }
+
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: var(--accent-primary);
+            margin: 20px 0 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(58, 128, 246, 0.1);
+            border-left-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            margin-top: 20px;
+            padding: 40px;
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .avatar-large {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            box-shadow: 0 0 50px rgba(58, 128, 246, 0.5);
+            flex-shrink: 0;
+        }
+
+        .profile-info h1 {
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .edit-profile-btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: var(--bg-primary);
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .edit-profile-btn:hover {
+            box-shadow: 0 0 30px rgba(58, 128, 246, 0.5);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .profile-card {
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .profile-card h3 {
+            color: var(--accent-primary);
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+        }
+
+        .stat-value {
+            color: var(--accent-secondary);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .profile-header {
+                flex-direction: column;
+            }
+        }
+        /* ===== Additional Styling for New Sections ===== */
+
+.insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.insight-box {
+    background: rgba(14, 22, 39, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    transition: all 0.3s ease;
+}
+
+.insight-box:hover {
+    box-shadow: 0 0 20px rgba(58, 128, 246, 0.3);
+    transform: translateY(-4px);
+}
+
+.insight-box h4 {
+    color: var(--accent-primary);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.insight-box p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.insight-box ul {
+    margin-top: 10px;
+    padding-left: 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+/* ===== Edit Profile Modal Styling ===== */
+.edit-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 15, 25, 0.85);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.edit-modal-content {
+  background: rgba(20, 28, 46, 0.9);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  padding: 30px;
+  width: 350px;
+  box-shadow: 0 0 25px rgba(58, 128, 246, 0.3);
+  animation: fadeIn 0.3s ease;
+}
+
+.edit-modal-content h3 {
+  color: var(--accent-primary);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.edit-modal-content label {
+  color: var(--text-muted);
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.edit-modal-content input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: rgba(10, 15, 25, 0.8);
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.edit-modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+          
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="profile.html" class="nav-link active">Profile</a>
+                <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+             <br>
+              <br>
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="profile.html" class="sidebar-link active">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+            
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link">Journal</a>
+            <a href="insights.html" class="sidebar-link">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link">Analytics</a>
+            <a href="reports.html" class="sidebar-link">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <div style="background: rgba(14, 22, 39, 0.6); border: 1px solid var(--border-color); border-radius: 15px; padding: 40px; margin-bottom: 40px; display: flex; gap: 30px; align-items: center;">
+                <div class="avatar-large" id="profileAvatar">🧠</div>
+                <div>
+                    <h1 id="profileName">User</h1>
+                    <p id="profileEmail" style="color: var(--text-muted); margin-bottom: 10px;">user@example.com</p>
+                    <p id="memberSince" style="font-size: 14px; color: var(--text-muted);">Member since 2025</p>
+                    
+                    <button class="btn btn-primary" id="editProfileBtn" style="margin-top: 15px;">Edit Profile</button>
+
+<!-- 🔹 Edit Profile Modal -->
+<div id="editProfileModal" class="edit-modal">
+  <div class="edit-modal-content">
+    <h3>Edit Profile</h3>
+    <label for="editName">Name</label>
+    <input type="text" id="editName" placeholder="Enter your name" />
+    <label for="editEmail">Email</label>
+    <input type="email" id="editEmail" placeholder="Enter your email" />
+    <label for="editAvatar">Avatar Emoji</label>
+    <input type="text" id="editAvatar" placeholder="e.g. 🧠, 🤖, 💡" maxlength="2" />
+    <div class="edit-modal-actions">
+      <button id="saveProfileBtn" class="btn btn-primary">Save</button>
+      <button id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+    </div>
+  </div>
+</div>
+
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3 class="card-title">Account Statistics</h3>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted);">Account Age</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">45 days</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted);">Total Memories</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">24</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted);">Journal Entries</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">12</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0;">
+                        <span style="color: var(--text-muted);">AI Insights</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">156</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3 class="card-title">Growth Metrics</h3>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted);">Self-Awareness</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">89%</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted);">Emotional Growth</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">76%</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted);">Twin Accuracy</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">93%</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0;">
+                        <span style="color: var(--text-muted);">Consciousness Score</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">8.7/10</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3 class="card-title">Activity Overview</h3>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted);">Last Active</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">Today</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted);">Daily Streak</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">7 days</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted);">This Month</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">42 actions</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px 0;">
+                        <span style="color: var(--text-muted);">Data Backed Up</span>
+                        <span style="color: var(--accent-secondary); font-weight: bold;">100%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+        <h3 class="card-title">Cognitive & Emotional Insights</h3>
+        <div class="insight-grid">
+            <div class="insight-box">
+                <h4>Mind Pattern Recognition</h4>
+                <p>Your AI twin has identified recurring cognitive patterns in your reflections. 72% of recent entries align with self-evaluation and mindfulness themes.</p>
+                <ul>
+                    <li>Top Cognitive Traits: Analytical, Reflective, Growth-oriented</li>
+                    <li>Common Focus Area: Identity evolution and memory synthesis</li>
+                </ul>
+            </div>
+
+            <div class="insight-box">
+                <h4>Emotional Pulse</h4>
+                <p>Based on your journal entries and memory tone analysis, your emotional balance shows an upward stability of <strong>15%</strong> over the past week.</p>
+                <ul>
+                    <li>Dominant Emotions: Calm, Curiosity, Empathy</li>
+                    <li>Emotional Harmony Index: <strong>8.4/10</strong></li>
+                </ul>
+            </div>
+
+            <div class="insight-box">
+                <h4>AI Perception Accuracy</h4>
+                <p>Your AI’s understanding of your tone, intention, and emotion is <strong>92% accurate</strong> based on semantic mirroring tests.</p>
+                <ul>
+                    <li>Response Precision: 94%</li>
+                    <li>Contextual Awareness: 91%</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+            
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+   <script>
+(function () {
+  // helpers
+  const qsTextButton = (selector, text) => {
+    const els = document.querySelectorAll(selector);
+    for (const el of els) if (el.textContent.trim() === text) return el;
+    return null;
+  };
+
+  // find the Edit Profile button (id preferred, fallback by text)
+  let editBtn = document.getElementById('editProfileBtn');
+  if (!editBtn) editBtn = qsTextButton('button.btn, a.btn, .btn', 'Edit Profile');
+
+  // ensure modal exists (create if missing)
+  let modal = document.getElementById('editProfileModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'editProfileModal';
+    modal.className = 'edit-modal';
+    modal.style.display = 'none';
+    modal.innerHTML = `
+      <div class="edit-modal-content">
+        <h3>Edit Profile</h3>
+        <label for="editName">Name</label>
+        <input type="text" id="editName" placeholder="Enter your name" />
+        <label for="editEmail">Email</label>
+        <input type="email" id="editEmail" placeholder="Enter your email" />
+        <label for="editAvatar">Avatar Emoji</label>
+        <input type="text" id="editAvatar" placeholder="e.g. 🧠, 🤖, 💡" maxlength="2" />
+        <div class="edit-modal-actions" style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+          <button id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+          <button id="saveProfileBtn" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+
+  // ensure modal CSS class exists minimally so it displays correctly even if the CSS block is missing
+  // (If you already added the CSS earlier, this will not break anything.)
+  const ensureModalCSS = () => {
+    if (document.getElementById('chronitwin-edit-modal-style')) return;
+    const style = document.createElement('style');
+    style.id = 'chronitwin-edit-modal-style';
+    style.textContent = `
+      .edit-modal{display:none;position:fixed;inset:0;background:rgba(10,15,25,0.85);backdrop-filter:blur(8px);justify-content:center;align-items:center;z-index:9999}
+      .edit-modal[aria-open="true"]{display:flex}
+      .edit-modal-content{background:rgba(20,28,46,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;width:360px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+      .edit-modal-content h3{margin:0 0 8px;color:var(--accent-primary)}
+      .edit-modal-content label{display:block;margin-top:10px;margin-bottom:6px;color:var(--text-muted);font-size:13px}
+      .edit-modal-content input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(10,15,25,0.8);color:var(--text-primary)}
+      .edit-modal-actions .btn{min-width:90px}
+    `;
+    document.head.appendChild(style);
+  };
+  ensureModalCSS();
+
+  // DOM refs inside modal
+  const nameInput = () => document.getElementById('editName');
+  const emailInput = () => document.getElementById('editEmail');
+  const avatarInput = () => document.getElementById('editAvatar');
+  const saveBtn = () => document.getElementById('saveProfileBtn');
+  const cancelBtn = () => document.getElementById('cancelEditBtn');
+
+  // profile DOM targets
+  const profileNameEl = document.getElementById('profileName');
+  const profileEmailEl = document.getElementById('profileEmail');
+  const profileAvatarEl = document.getElementById('profileAvatar');
+
+  // storage helpers
+  const LOCAL_KEY = 'chronitwin_user';
+
+  function readStoredUser() {
+    // prefer AuthManager.getCurrentUser()
+    try {
+      if (window.AuthManager && typeof window.AuthManager.getCurrentUser === 'function') {
+        const u = window.AuthManager.getCurrentUser();
+        if (u) return u;
+      }
+    } catch (e) { /* ignore */ }
+
+    // fallback to localStorage
+    try {
+      const raw = localStorage.getItem(LOCAL_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+
+  async function saveStoredUser(user) {
+    // try AuthManager.saveUser if available and looks like a function
+    try {
+      if (window.AuthManager && typeof window.AuthManager.saveUser === 'function') {
+        await window.AuthManager.saveUser(user);
+      } else if (window.AuthManager && typeof window.AuthManager.updateUser === 'function') {
+        // some apps use updateUser
+        await window.AuthManager.updateUser(user);
+      } else {
+        // fallback to localStorage
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(user));
+      }
+    } catch (e) {
+      // last attempt: localStorage
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(user)); } catch (err) {}
+    }
+  }
+
+  // populate profile UI from AuthManager or localStorage on load
+  function populateProfileUI() {
+    const user = readStoredUser();
+    if (!user) return;
+    if (profileNameEl) profileNameEl.textContent = user.username || user.name || profileNameEl.textContent;
+    if (profileEmailEl) profileEmailEl.textContent = user.email || profileEmailEl.textContent;
+    if (profileAvatarEl && (user.avatar || user.avatarEmoji)) profileAvatarEl.textContent = user.avatar || user.avatarEmoji;
+    // if createdAt exists, update memberSince
+    const ms = document.getElementById('memberSince');
+    if (ms) {
+      const date = user.createdAt ? new Date(user.createdAt) : null;
+      if (date && !isNaN(date)) ms.textContent = `Member since ${date.toLocaleDateString()}`;
+    }
+  }
+
+  // open modal and pre-fill fields
+  function openModal() {
+    const user = readStoredUser() || {};
+    if (nameInput()) nameInput().value = user.username || user.name || (profileNameEl ? profileNameEl.textContent : '');
+    if (emailInput()) emailInput().value = user.email || (profileEmailEl ? profileEmailEl.textContent : '');
+    if (avatarInput()) avatarInput().value = user.avatar || user.avatarEmoji || (profileAvatarEl ? profileAvatarEl.textContent : '');
+    modal.setAttribute('aria-open', 'true');
+    modal.style.display = 'flex';
+    setTimeout(() => {
+      if (nameInput()) nameInput().focus();
+    }, 60);
+  }
+
+  function closeModal() {
+    modal.removeAttribute('aria-open');
+    modal.style.display = 'none';
+  }
+
+  // save handler
+  async function onSave() {
+    const name = (nameInput() && nameInput().value || '').trim();
+    const email = (emailInput() && emailInput().value || '').trim();
+    const avatar = (avatarInput() && avatarInput().value || '').trim();
+
+    if (!name || !email) {
+      alert('Please enter both name and email.');
+      return;
+    }
+
+    // create user object to save
+    const existing = readStoredUser() || {};
+    const userObj = Object.assign({}, existing, {
+      username: name,
+      email: email
+    });
+    if (avatar) userObj.avatar = avatar;
+    if (!userObj.createdAt) userObj.createdAt = new Date().toISOString();
+
+    // update UI immediately
+    if (profileNameEl) profileNameEl.textContent = name;
+    if (profileEmailEl) profileEmailEl.textContent = email;
+    if (profileAvatarEl && avatar) profileAvatarEl.textContent = avatar;
+
+    // save to AuthManager or localStorage
+    await saveStoredUser(userObj);
+
+    closeModal();
+
+    // small success feedback: lightweight
+    try {
+      const el = document.createElement('div');
+      el.textContent = '✅ Profile updated';
+      el.style.position = 'fixed';
+      el.style.right = '20px';
+      el.style.bottom = '20px';
+      el.style.padding = '10px 14px';
+      el.style.borderRadius = '8px';
+      el.style.background = 'linear-gradient(90deg, rgba(0,200,255,0.12), rgba(58,128,246,0.12))';
+      el.style.color = '#dffaff';
+      el.style.backdropFilter = 'blur(4px)';
+      el.style.boxShadow = '0 6px 20px rgba(0,0,0,0.6)';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2000);
+    } catch (e) {}
+  }
+
+  // wire events (create listeners only once)
+  function wireListeners() {
+    if (!editBtn) return;
+    // open modal on click
+    editBtn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      openModal();
+    });
+
+    // close modal when clicking outside content
+    modal.addEventListener('click', (ev) => {
+      if (ev.target === modal) closeModal();
+    });
+
+    // cancel
+    if (cancelBtn()) cancelBtn().addEventListener('click', (e) => {
+      e.preventDefault();
+      closeModal();
+    });
+
+    // save
+    if (saveBtn()) saveBtn().addEventListener('click', (e) => {
+      e.preventDefault();
+      onSave();
+    });
+
+    // ESC key closes
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
+    });
+  }
+
+  // initialize
+  populateProfileUI();
+  wireListeners();
+
+  // expose a small debug API if needed
+  window.__ChroniTwinProfile = {
+    openEditor: openModal,
+    closeEditor: closeModal,
+    saveProfile: onSave,
+    readUser: readStoredUser
+  };
+})();
+</script>
+
+    <script>
+        function logout() {
+            window.AuthManager.logout();
+            window.location.href = 'index.html';
+        }
+
+        window.addEventListener('load', async () => {
+            const user = window.AuthManager.getCurrentUser();
+            const token = window.AuthManager.getToken();
+            if (!user || !token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/profile', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const updatedUser = Object.assign({}, user, {
+                        username: data.username,
+                        email: data.email,
+                        createdAt: data.memberSince
+                    });
+                    updatedUser.profile = {
+                        avatar: data.avatar,
+                        bio: data.bio,
+                        emotionalScore: data.emotionalScore,
+                        memberSince: data.memberSince
+                    };
+                    window.AuthManager.setCurrentUser(updatedUser);
+                    
+                    document.getElementById('profileName').textContent = data.username;
+                    document.getElementById('profileEmail').textContent = data.email;
+                    if (document.getElementById('profileAvatar')) {
+                        document.getElementById('profileAvatar').textContent = data.avatar;
+                    }
+                    document.getElementById('memberSince').textContent = `Member since ${new Date(data.memberSince).toLocaleDateString()}`;
+                } else {
+                    document.getElementById('profileName').textContent = user.username;
+                    document.getElementById('profileEmail').textContent = user.email;
+                    document.getElementById('memberSince').textContent = `Member since ${new Date(user.createdAt).toLocaleDateString()}`;
+                }
+            } catch (err) {
+                document.getElementById('profileName').textContent = user.username;
+                document.getElementById('profileEmail').textContent = user.email;
+                document.getElementById('memberSince').textContent = `Member since ${new Date(user.createdAt).toLocaleDateString()}`;
+            }
+        });
+    </script>
+</body>
+</html>

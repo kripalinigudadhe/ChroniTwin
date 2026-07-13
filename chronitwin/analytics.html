@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Analytics - ChroniTwin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .analytics-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 0;
+            min-height: 100vh;
+            margin-top: 70px;
+        }
+
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 30px 20px;
+            position: fixed;
+            left: 0;
+            top: 70px;
+            width: 250px;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .time-filter {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(14, 22, 39, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .chart-card {
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            grid-column: span 1;
+        }
+
+        .chart-card h3 {
+            color: var(--accent-primary);
+            margin-bottom: 20px;
+        }
+
+        .mini-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 150px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .chart-bar:hover {
+            box-shadow: 0 0 20px rgba(58, 128, 246, 0.5);
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: rgba(58, 128, 246, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            color: var(--accent-secondary);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .analytics-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .analytics-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="analytics.html" class="nav-link active">Analytics</a>
+                <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+  <div class="dashboard-container">
+        <aside class="sidebar">
+           
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="profile.html" class="sidebar-link">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link">Journal</a>
+            <a href="insights.html" class="sidebar-link">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link active">Analytics</a>
+            <a href="reports.html" class="sidebar-link">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; gap: 20px; flex-wrap: wrap;">
+                <div>
+                    <h1>Cognitive Analytics</h1>
+                    <p style="color: var(--text-muted);">Track emotional trends and consciousness evolution</p>
+                </div>
+                <div class="time-filter">
+                    <button class="filter-btn active">Week</button>
+                    <button class="filter-btn">Month</button>
+                    <button class="filter-btn">Year</button>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="chart-card">
+                    <h3>Emotional Trend</h3>
+                    <div class="mini-chart">
+                        <div class="chart-bar" style="height: 45%;"><div class="chart-label">Mon</div></div>
+                        <div class="chart-bar" style="height: 62%;"><div class="chart-label">Tue</div></div>
+                        <div class="chart-bar" style="height: 55%;"><div class="chart-label">Wed</div></div>
+                        <div class="chart-bar" style="height: 78%;"><div class="chart-label">Thu</div></div>
+                        <div class="chart-bar" style="height: 85%;"><div class="chart-label">Fri</div></div>
+                        <div class="chart-bar" style="height: 92%;"><div class="chart-label">Sat</div></div>
+                        <div class="chart-bar" style="height: 88%;"><div class="chart-label">Sun</div></div>
+                    </div>
+                </div>
+
+                <!-- Emotional Spectrum Pie -->
+<div class="chart-card">
+  <h3>Emotional Spectrum</h3>
+  <canvas id="emotionPie" width="250" height="250"></canvas>
+</div>
+
+                <div class="chart-card">
+                    <h3>Self-Evolution</h3>
+                    <div class="mini-chart">
+                        <div class="chart-bar" style="height: 40%;"><div class="chart-label">Month 1</div></div>
+                        <div class="chart-bar" style="height: 55%;"><div class="chart-label">Month 2</div></div>
+                        <div class="chart-bar" style="height: 68%;"><div class="chart-label">Month 3</div></div>
+                        <div class="chart-bar" style="height: 85%;"><div class="chart-label">Month 4</div></div>
+                    </div>
+                </div>
+ 
+                <!-- Cognitive Focus Chart -->
+<div class="chart-card">
+  <h3>Cognitive Focus</h3>
+  <div class="mini-chart">
+    <div class="chart-bar" style="height: 50%;"><div class="chart-label">Mon</div></div>
+    <div class="chart-bar" style="height: 60%;"><div class="chart-label">Tue</div></div>
+    <div class="chart-bar" style="height: 80%;"><div class="chart-label">Wed</div></div>
+    <div class="chart-bar" style="height: 75%;"><div class="chart-label">Thu</div></div>
+    <div class="chart-bar" style="height: 65%;"><div class="chart-label">Fri</div></div>
+  </div>
+</div>
+
+<!-- Thought Distribution Pie -->
+<div class="chart-card">
+  <h3>Thought Distribution</h3>
+  <canvas id="thoughtPie" width="250" height="250"></canvas>
+</div>
+
+<!-- Reflection Frequency Chart -->
+<div class="chart-card">
+  <h3>Reflection Frequency</h3>
+  <div class="mini-chart">
+    <div class="chart-bar" style="height: 45%;"><div class="chart-label">Mon</div></div>
+    <div class="chart-bar" style="height: 50%;"><div class="chart-label">Tue</div></div>
+    <div class="chart-bar" style="height: 72%;"><div class="chart-label">Wed</div></div>
+    <div class="chart-bar" style="height: 60%;"><div class="chart-label">Thu</div></div>
+    <div class="chart-bar" style="height: 85%;"><div class="chart-label">Fri</div></div>
+    <div class="chart-bar" style="height: 90%;"><div class="chart-label">Sat</div></div>
+    <div class="chart-bar" style="height: 70%;"><div class="chart-label">Sun</div></div>
+  </div>
+</div>
+
+
+
+                <div class="chart-card full-width">
+                    <h3>Summary Statistics</h3>
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Total Reflections</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">8.6</div>
+                            <div class="stat-label">Avg. Well-being</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Journal Days</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Growth Cycles</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+    <script>
+        function logout() {
+            window.AuthManager.logout();
+            window.location.href = 'index.html';
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        window.addEventListener('load', () => {
+            const user = window.AuthManager.getCurrentUser();
+            if (!user) window.location.href = 'login.html';
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const accent1 = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#3A80F6';
+  const accent2 = getComputedStyle(document.documentElement).getPropertyValue('--accent-secondary').trim() || '#10b981';
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-secondary').trim() || '#0e1627';
+  const text = getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim() || '#fff';
+
+  const pieBaseOptions = {
+    responsive: false,
+    plugins: {
+      legend: { labels: { color: text } }
+    }
+  };
+
+  // Thought Distribution Pie
+ new Chart(document.getElementById("thoughtPie"), {
+  type: "pie",
+  data: {
+    labels: ["Analytical", "Creative", "Emotional", "Reflective"],
+    datasets: [{
+      data: [30, 25, 20, 25],
+      backgroundColor: [
+        "rgba(0, 51, 102, 0.9)",   // deep navy
+        "rgba(0, 102, 204, 0.85)", // strong blue
+        "rgba(51, 153, 255, 0.8)", // light blue
+        "rgba(102, 255, 255, 0.75)" // aqua-cyan
+      ],
+      borderColor: bg,
+      borderWidth: 2
+    }]
+  },
+  options: pieBaseOptions
+});
+
+// Emotional Spectrum Pie
+new Chart(document.getElementById("emotionPie"), {
+  type: "doughnut",
+  data: {
+    labels: ["Joy", "Calm", "Focus", "Tension", "Fatigue"],
+    datasets: [{
+      data: [35, 25, 20, 10, 10],
+      backgroundColor: [
+        "rgba(0, 76, 153, 0.9)",   // dark royal blue
+        "rgba(51, 153, 255, 0.8)", // sky blue
+        "rgba(0, 204, 255, 0.75)", // aqua
+        "rgba(173, 216, 230, 0.75)", // light pastel blue
+        "rgba(240, 248, 255, 0.9)"  // whitish blue (almost icy)
+      ],
+      borderColor: bg,
+      borderWidth: 2
+    }]
+  },
+  options: pieBaseOptions
+});
+});
+</script>
+
+</body>
+</html>

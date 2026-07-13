@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Graph - Neural Network Visualization</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* --- Logo Styling --- */
+   
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+    /* --- Tooltip Styling --- */
+    #tooltip {
+      position: absolute;
+      padding: 10px 14px;
+      background: rgba(20, 25, 40, 0.95);
+      color: #E6ECFF;
+      border: 1px solid #3A80F6;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: Poppins, sans-serif;
+      pointer-events: none;
+      display: none;
+      max-width: 250px;
+      line-height: 1.4;
+      box-shadow: 0 0 10px rgba(58,128,246,0.3);
+      z-index: 1000;
+    }
+
+    .graph-canvas-wrapper {
+      width: 100%;
+      height: 550px;
+      margin-top: 30px;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      background: radial-gradient(circle at center, #0a1022, #060B17);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .graph-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #E6ECFF;
+      font-size: 15px;
+    }
+    .legend-color {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .theory-section {
+      margin-top: 40px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .theory-section h2 {
+      color: #00C4FF;
+    }
+    .theory-section p {
+      color: #E6ECFF;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+    #lifeGraphCanvas {
+  width: 100%;
+  height: 500px;
+  display: block;
+  border-radius: 15px;
+  background: radial-gradient(ellipse at center, #081122 0%, #04080f 100%);
+  box-shadow: 0 0 40px rgba(0, 180, 255, 0.1);
+}
+
+#tooltip {
+  position: absolute;
+  background: rgba(10, 20, 40, 0.95);
+  color: #bde0ff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: "Poppins", sans-serif;
+  pointer-events: none;
+  display: none;
+  border: 1px solid rgba(0, 196, 255, 0.2);
+  box-shadow: 0 0 12px rgba(0, 196, 255, 0.3);
+  transition: opacity 0.15s ease;
+  z-index: 50;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo">
+        <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+        <span class="logo-text">ChroniTwin</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="life-graph.html" class="nav-link active">Life Graph</a>
+        <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+      </div>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>Dashboard</h3>
+      <a href="dashboard.html" class="sidebar-link">Overview</a>
+      <a href="profile.html" class="sidebar-link">Profile</a>
+      <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+      <a href="life-graph.html" class="sidebar-link active">Life Graph</a>
+      <a href="journal.html" class="sidebar-link">Journal</a>
+      <a href="insights.html" class="sidebar-link">Insights</a>
+
+      <h3>Data</h3>
+      <a href="timeline.html" class="sidebar-link">Timeline</a>
+      <a href="analytics.html" class="sidebar-link">Analytics</a>
+      <a href="reports.html" class="sidebar-link">Reports</a>
+      <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+
+      <h3>Account</h3>
+      <a href="settings.html" class="sidebar-link">Settings</a>
+      <a href="privacy.html" class="sidebar-link">Privacy</a>
+      <a href="terms.html" class="sidebar-link">Terms</a>
+      <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header">
+        <h1>Life Graph</h1>
+        <p>Your personal growth and emotional balance visualized over time</p>
+      </div>
+
+      <!-- Graph -->
+      <div class="graph-canvas-wrapper">
+        <canvas id="lifeGraphCanvas"></canvas>
+      </div>
+
+      <!-- Legend -->
+      <div class="graph-legend"> 
+        <div class="legend-item"> 
+          <span class="legend-color" style="background: #3A80F6;"></span>
+          <strong>Core Values</strong> - Fundamental beliefs
+        </div> 
+        <div class="legend-item"> 
+          <span class="legend-color" style="background: #00C4FF;"></span>
+          <strong>Experiences</strong> - Life events 
+        </div>
+        <div class="legend-item"> 
+          <span class="legend-color" style="background: #8AEFFF;"></span>
+          <strong>Growth</strong> - Personal development
+        </div>
+        <div class="legend-item"> 
+          <span class="legend-color" style="background: #00FF88;"></span>
+          <strong>Connections</strong> - Relationships
+        </div> 
+      </div>
+
+      <!-- Theory Section -->
+      <section class="theory-section">
+        <h2>Understanding Your Life Graph</h2>
+        <p>
+          The <strong>Life Graph</strong> represents your overall balance between
+          different aspects of life — such as personal growth, health, career, relationships,
+          and emotional well-being. Each glowing node reflects your current self-assessed
+          strength in that area, helping you visualize which parts of your life are thriving
+          and which may need more care.
+        </p>
+        <p>
+          Over time, this visualization helps identify growth patterns and potential imbalances.
+          The more connected your nodes, the stronger your internal alignment — fostering both
+          personal fulfillment and emotional harmony.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Tooltip -->
+  <div id="tooltip"></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/particles.js"></script>
+
+ <script>
+window.addEventListener("load", () => {
+  const canvas = document.getElementById("lifeGraphCanvas");
+  const ctx = canvas.getContext("2d");
+  const tooltip = document.getElementById("tooltip");
+
+  function resizeCanvas() {
+    canvas.width = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  const center = { x: 0.5, y: 0.5 };
+  const baseRadius = 0.25;
+
+  // Main nodes
+  const nodes = [
+    { label: "Core Self", color: "#3A80F6", size: 12, orbit: 0, speed: 0, details: "Your emotional core — anchor of self-awareness." },
+    { label: "Family", color: "#00FF88", size: 8, orbit: 0.22, speed: 0.0012, angle: 0, details: "Roots of love, support, and emotional safety." },
+    { label: "Friends", color: "#00C4FF", size: 8, orbit: 0.28, speed: -0.001, angle: 2, details: "Social connections that enrich emotional well-being." },
+    { label: "Career", color: "#8AEFFF", size: 8, orbit: 0.34, speed: 0.0013, angle: 4, details: "Your evolving ambition and creative energy." },
+    { label: "Health", color: "#00FF88", size: 8, orbit: 0.3, speed: -0.0011, angle: 5.5, details: "Mental and physical vitality, your inner balance." },
+    { label: "Growth", color: "#3A80F6", size: 7, orbit: 0.37, speed: 0.0009, angle: 3.4, details: "Personal evolution through reflection and learning." },
+    { label: "Creativity", color: "#00C4FF", size: 7, orbit: 0.25, speed: -0.0014, angle: 1, details: "Imagination and expression of your inner world." },
+  ];
+
+  // Background particles (floating neurons)
+  const particles = Array.from({ length: 60 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    size: Math.random() * 2 + 1,
+    alpha: Math.random() * 0.6 + 0.3,
+    speedX: (Math.random() - 0.5) * 0.0004,
+    speedY: (Math.random() - 0.5) * 0.0004,
+  }));
+
+  // Ripple animation (energy pulse from Core Self)
+  let ripples = [];
+
+  function createRipple() {
+    ripples.push({ r: 0, alpha: 0.4 });
+  }
+
+  setInterval(createRipple, 2500);
+
+  function drawRipples() {
+    ripples.forEach((r, i) => {
+      ctx.beginPath();
+      ctx.arc(center.x * canvas.width, center.y * canvas.height, r.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(0, 196, 255, ${r.alpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      r.r += 1.5;
+      r.alpha -= 0.005;
+      if (r.alpha <= 0) ripples.splice(i, 1);
+    });
+  }
+
+  function drawParticles() {
+    particles.forEach((p) => {
+      p.x += p.speedX;
+      p.y += p.speedY;
+      if (p.x < 0 || p.x > 1) p.speedX *= -1;
+      if (p.y < 0 || p.y > 1) p.speedY *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x * canvas.width, p.y * canvas.height, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(138,239,255,${p.alpha})`;
+      ctx.fill();
+    });
+  }
+
+  function drawConnections(time) {
+    ctx.lineWidth = 1;
+    nodes.forEach((n, i) => {
+      if (i === 0) return; // skip Core Self
+      const cx = center.x * canvas.width;
+      const cy = center.y * canvas.height;
+      const x = cx + Math.cos(n.angle) * n.orbit * canvas.width;
+      const y = cy + Math.sin(n.angle) * n.orbit * canvas.height;
+      const pulse = 0.5 + 0.5 * Math.sin(time / 600 + i);
+      const grad = ctx.createLinearGradient(cx, cy, x, y);
+      grad.addColorStop(0, `rgba(0,196,255,${0.2 + pulse * 0.2})`);
+      grad.addColorStop(1, `rgba(58,128,246,${0.15 + pulse * 0.2})`);
+      ctx.strokeStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    });
+  }
+
+  function drawNodes(time) {
+    nodes.forEach((n, i) => {
+      const cx = center.x * canvas.width;
+      const cy = center.y * canvas.height;
+      if (i !== 0) {
+        n.angle += n.speed;
+        n.x = cx + Math.cos(n.angle) * n.orbit * canvas.width;
+        n.y = cy + Math.sin(n.angle) * n.orbit * canvas.height;
+      } else {
+        n.x = cx;
+        n.y = cy;
+      }
+
+      // Glow effect
+      const pulse = 1 + 0.15 * Math.sin(time / 400 + i);
+      const gradient = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.size * 4);
+      gradient.addColorStop(0, n.color + "AA");
+      gradient.addColorStop(1, "transparent");
+
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.size * 5 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowBlur = 20;
+      ctx.shadowColor = n.color;
+      ctx.fillStyle = n.color;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.size * pulse, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Text
+      ctx.fillStyle = "#E6ECFF";
+      ctx.font = "14px Poppins";
+      ctx.textAlign = "center";
+      ctx.fillText(n.label, n.x, n.y + n.size * 3.5);
+    });
+  }
+
+  function animate(time) {
+    ctx.fillStyle = "#050A14";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawParticles();
+    drawRipples();
+    drawConnections(time);
+    drawNodes(time);
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  // Tooltip hover
+  canvas.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let hoverNode = null;
+    nodes.forEach((n) => {
+      const dist = Math.sqrt((mx - n.x) ** 2 + (my - n.y) ** 2);
+      if (dist < n.size * 2.5) hoverNode = n;
+    });
+    if (hoverNode) {
+      tooltip.style.display = "block";
+      tooltip.style.left = `${e.pageX + 15}px`;
+      tooltip.style.top = `${e.pageY - 10}px`;
+      tooltip.innerHTML = `<strong style="color:#8AEFFF">${hoverNode.label}</strong><br>${hoverNode.details}`;
+    } else {
+      tooltip.style.display = "none";
+    }
+  });
+});
+</script>
+
+</body>
+</html>

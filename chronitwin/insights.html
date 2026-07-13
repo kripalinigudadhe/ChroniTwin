@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuro Insights - AI Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .insights-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 0;
+            min-height: 100vh;
+            margin-top: 0;
+        }
+
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: var(--accent-primary);
+            margin: 10px 0 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(58, 128, 246, 0.1);
+            border-left-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            margin-top: 20px;
+            padding: 40px;
+        }
+
+        .insights-header {
+            margin-bottom: 40px;
+        }
+
+        .insights-header h1 {
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .insight-card {
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .insight-card:hover {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 40px rgba(0, 196, 255, 0.3);
+            transform: translateY(-10px);
+        }
+
+        .insight-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .insight-card h3 {
+            color: var(--accent-primary);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .insight-value {
+            font-size: 32px;
+            color: var(--accent-secondary);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .insight-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .insight-trend {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--success);
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .full-width-card {
+            grid-column: 1 / -1;
+        }
+
+        .pattern-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .pattern-item {
+            padding: 15px;
+            background: rgba(58, 128, 246, 0.1);
+            border-left: 3px solid var(--accent-primary);
+            border-radius: 5px;
+        }
+
+        .pattern-item strong {
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 768px) {
+            .insights-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+     <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+          
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="insights.html" class="nav-link active">Insights</a>
+                <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+   <div class="dashboard-container">
+        <aside class="sidebar">
+             <br>
+              <br>
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="profile.html" class="sidebar-link ">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link">Journal</a>
+            <a href="insights.html" class="sidebar-link active">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link">Analytics</a>
+            <a href="reports.html" class="sidebar-link">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+        <main class="main-content">
+            <div style="margin-bottom: 40px;">
+                <h1>Neuro Insights</h1>
+                <p style="color: var(--text-muted);">AI-powered reflections on your consciousness and growth</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div style="font-size: 48px; margin-bottom: 15px;">📊</div>
+                    <h3 class="card-title">Growth Index</h3>
+                    <div style="font-size: 32px; color: var(--accent-secondary); font-weight: bold; margin-bottom: 10px;">+28%</div>
+                    <div style="color: var(--text-muted); line-height: 1.6; font-size: 14px; margin-bottom: 12px;">Your consciousness expansion is accelerating beyond baseline metrics.</div>
+                    <div style="display: inline-block; padding: 4px 12px; background: rgba(0, 255, 136, 0.2); color: #00ff88; border-radius: 20px; font-size: 12px;">↑ +12% this month</div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div style="font-size: 48px; margin-bottom: 15px;">💪</div>
+                    <h3 class="card-title">Resilience Score</h3>
+                    <div style="font-size: 32px; color: var(--accent-secondary); font-weight: bold; margin-bottom: 10px;">8.4/10</div>
+                    <div style="color: var(--text-muted); line-height: 1.6; font-size: 14px; margin-bottom: 12px;">Exceptional ability to adapt and recover from challenges.</div>
+                    <div style="display: inline-block; padding: 4px 12px; background: rgba(0, 255, 136, 0.2); color: #00ff88; border-radius: 20px; font-size: 12px;">↑ Stable & Strong</div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div style="font-size: 48px; margin-bottom: 15px;">🎯</div>
+                    <h3 class="card-title">Self-Awareness</h3>
+                    <div style="font-size: 32px; color: var(--accent-secondary); font-weight: bold; margin-bottom: 10px;">92%</div>
+                    <div style="color: var(--text-muted); line-height: 1.6; font-size: 14px; margin-bottom: 12px;">Deep understanding of your patterns, triggers, and values.</div>
+                    <div style="display: inline-block; padding: 4px 12px; background: rgba(0, 255, 136, 0.2); color: #00ff88; border-radius: 20px; font-size: 12px;">↑ +8% improvement</div>
+                </div>
+            </div>
+
+            <div class="dashboard-card" style="margin-top: 30px;">
+                <div style="font-size: 48px; margin-bottom: 15px;">🧠</div>
+                <h3 class="card-title">Key Patterns Detected</h3>
+                <div style="display: grid; gap: 15px;">
+                    <div style="padding: 15px; background: rgba(58, 128, 246, 0.1); border-left: 3px solid var(--accent-primary); border-radius: 5px;">
+                        <strong style="color: var(--accent-primary);">Creative Peaks:</strong><span style="color: var(--text-muted);"> You show maximum creativity during morning hours, particularly between 6-9 AM.</span>
+                    </div>
+                    <div style="padding: 15px; background: rgba(58, 128, 246, 0.1); border-left: 3px solid var(--accent-primary); border-radius: 5px;">
+                        <strong style="color: var(--accent-primary);">Emotional Stability:</strong><span style="color: var(--text-muted);"> Social interaction has been the strongest predictor of emotional wellbeing.</span>
+                    </div>
+                    <div style="padding: 15px; background: rgba(58, 128, 246, 0.1); border-left: 3px solid var(--accent-primary); border-radius: 5px;">
+                        <strong style="color: var(--accent-primary);">Growth Catalyst:</strong><span style="color: var(--text-muted);"> Challenge-taking correlates strongly with your long-term satisfaction metrics.</span>
+                    </div>
+                    <div style="padding: 15px; background: rgba(58, 128, 246, 0.1); border-left: 3px solid var(--accent-primary); border-radius: 5px;">
+                        <strong style="color: var(--accent-primary);">Reflection Tendency:</strong><span style="color: var(--text-muted);"> Journaling activities show 34% correlation with improved decision-making.</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+    <script>
+        function logout() {
+            window.AuthManager.logout();
+            window.location.href = 'index.html';
+        }
+
+        window.addEventListener('load', () => {
+            const user = window.AuthManager.getCurrentUser();
+            if (!user) window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

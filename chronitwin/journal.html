@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Journal - ChroniTwin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .journal-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 0;
+            min-height: 100vh;
+            margin-top: 0;
+        }
+
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: var(--accent-primary);
+            margin: 20px 0 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(58, 128, 246, 0.1);
+            border-left-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            margin-top: 20px;
+            padding: 40px;
+        }
+
+        .journal-header {
+            margin-bottom: 40px;
+        }
+
+        .journal-header h1 {
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+        }
+
+        .journal-form {
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(14, 22, 39, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 20px rgba(0, 196, 255, 0.3);
+        }
+
+        .form-group textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .mood-selector {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .mood-btn {
+            padding: 10px 20px;
+            background: rgba(14, 22, 39, 0.8);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .mood-btn:hover,
+        .mood-btn.active {
+            border-color: var(--accent-secondary);
+            background: rgba(0, 196, 255, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .submit-btn,
+        .cancel-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: var(--bg-primary);
+            flex: 1;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 30px rgba(58, 128, 246, 0.5);
+        }
+
+        .cancel-btn {
+            background: rgba(14, 22, 39, 0.8);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .entries-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .entry-card {
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .entry-card:hover {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 30px rgba(0, 196, 255, 0.2);
+        }
+
+        .entry-date {
+            font-size: 12px;
+            color: var(--accent-secondary);
+            margin-bottom: 8px;
+        }
+
+        .entry-title {
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .entry-mood {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .entry-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .journal-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+              <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="journal.html" class="nav-link active">Journal</a>
+                <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+   <div class="dashboard-container">
+        <aside class="sidebar">
+             <br>
+              <br>
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="profile.html" class="sidebar-link ">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link active">Journal</a>
+            <a href="insights.html" class="sidebar-link">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link">Analytics</a>
+            <a href="reports.html" class="sidebar-link">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <div style="margin-bottom: 40px;">
+                <h1>Daily Journal</h1>
+                <p style="color: var(--text-muted);">Document your thoughts, feelings, and discoveries</p>
+            </div>
+
+            <div class="dashboard-card">
+                <form id="journalForm">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="entryDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>How are you feeling?</label>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <button type="button" class="mood-btn" data-mood="😊">😊 Good</button>
+                            <button type="button" class="mood-btn" data-mood="😐">😐 Neutral</button>
+                            <button type="button" class="mood-btn" data-mood="😔">😔 Reflective</button>
+                            <button type="button" class="mood-btn" data-mood="😤">😤 Challenged</button>
+                            <button type="button" class="mood-btn" data-mood="🤔">🤔 Curious</button>
+                        </div>
+                        <input type="hidden" id="selectedMood" value="😊">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Thoughts</label>
+                        <textarea id="journalText" placeholder="Write your reflections, feelings, and insights..." required style="min-height: 200px;"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 15px;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">Save Entry</button>
+                        <button type="reset" class="btn btn-secondary" style="flex: 1;">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <h2 style="color: var(--accent-primary); margin: 40px 0 20px;">Recent Entries</h2>
+            <div style="display: grid; gap: 20px;">
+                <div class="memory-card">
+                    <div style="font-size: 12px; color: var(--accent-secondary); margin-bottom: 8px;">October 28, 2024</div>
+                    <h3 style="color: var(--text-primary); margin-bottom: 10px; font-weight: 600;">Reflecting on Growth</h3>
+                    <div style="font-size: 20px; margin-bottom: 12px;">😊</div>
+                    <p style="color: var(--text-muted); line-height: 1.8;">Today I realized how much I've grown over the past few months. The challenges that seemed impossible before now feel manageable. I'm grateful for the journey.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div style="font-size: 12px; color: var(--accent-secondary); margin-bottom: 8px;">October 25, 2024</div>
+                    <h3 style="color: var(--text-primary); margin-bottom: 10px; font-weight: 600;">New Perspectives</h3>
+                    <div style="font-size: 20px; margin-bottom: 12px;">🤔</div>
+                    <p style="color: var(--text-muted); line-height: 1.8;">Had a fascinating conversation that shifted my perspective on success. It's not about the destination, but the wisdom gained along the way.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+<script src="js/particles.js"></script>
+<script>
+  // --- Logout ---
+  function logout() {
+    window.AuthManager.logout();
+    window.location.href = 'index.html';
+  }
+
+  // --- Set today's date ---
+  document.getElementById('entryDate').valueAsDate = new Date();
+
+  // --- Mood selector setup ---
+  const moodButtons = document.querySelectorAll('.mood-btn');
+  const moodInput = document.getElementById('selectedMood');
+
+  moodButtons.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      moodButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      moodInput.value = btn.dataset.mood;
+    });
+  });
+
+  // --- Initialize first mood as active ---
+  moodButtons[0].classList.add('active');
+
+  // --- Local Storage Key ---
+  const STORAGE_KEY = "chroni_journal_entries";
+
+  // --- Load Entries from API ---
+  async function loadEntries() {
+    const token = window.AuthManager.getToken?.();
+    if (!token) return [];
+    try {
+      const response = await fetch('/api/journal', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+      return data;
+    } catch (e) {
+      console.error("Failed to load journals:", e);
+      return [];
+    }
+  }
+
+  // --- Display Entries ---
+  async function displayEntries() {
+    const container = document.querySelector(".main-content > div:last-of-type");
+    container.innerHTML = ""; // clear existing
+
+    const entries = await loadEntries();
+    if (!entries || entries.length === 0) {
+      container.innerHTML = `<p style="color:var(--text-muted);">No journal entries yet. Start by writing your first reflection above!</p>`;
+      return;
+    }
+
+    entries.forEach(entry => {
+      const card = document.createElement("div");
+      card.classList.add("memory-card");
+      card.innerHTML = `
+        <div style="font-size: 12px; color: var(--accent-secondary); margin-bottom: 8px;">
+          ${entry.date}
+        </div>
+        <h3 style="color: var(--text-primary); margin-bottom: 10px; font-weight: 600;">
+          ${entry.title || "Journal Entry"}
+        </h3>
+        <div style="font-size: 20px; margin-bottom: 12px;">${entry.mood}</div>
+        <p style="color: var(--text-muted); line-height: 1.8;">${entry.text}</p>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // --- Form Submission ---
+  document.getElementById("journalForm").addEventListener("submit", async e => {
+    e.preventDefault();
+
+    const date = document.getElementById("entryDate").value;
+    const mood = document.getElementById("selectedMood").value;
+    const text = document.getElementById("journalText").value.trim();
+
+    if (!text) {
+      alert("Please write something before saving.");
+      return;
+    }
+
+    const token = window.AuthManager.getToken?.();
+    if (!token) {
+      alert("Please login first.");
+      window.location.href = 'login.html';
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/journal', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ date, mood, text })
+      });
+      const result = await response.json();
+      
+      if (result.success) {
+        document.getElementById("journalForm").reset();
+        moodButtons.forEach(b => b.classList.remove('active'));
+        moodButtons[0].classList.add('active');
+        moodInput.value = moodButtons[0].dataset.mood;
+        document.getElementById('entryDate').valueAsDate = new Date();
+
+        await displayEntries();
+        alert("Your journal entry has been saved!");
+      } else {
+        alert("Error saving journal: " + result.message);
+      }
+    } catch (err) {
+      alert("Server connection failed.");
+    }
+  });
+
+  // --- Initial Load ---
+  window.addEventListener("load", async () => {
+    const user = window.AuthManager.getCurrentUser?.();
+    const token = window.AuthManager.getToken?.();
+    if (!user || !token) {
+      window.location.href = 'login.html';
+      return;
+    }
+    await displayEntries();
+  });
+</script>
+
+</body>
+</html>

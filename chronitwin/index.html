@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChroniTwin - Preserve Your Mind Beyond Time</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    .hero-title {
+  font-size: 55px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #dce7e9, #ffffff, #8ddff0);
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite, sparkle 3s ease-in-out infinite;
+  text-shadow: 0 0 10px rgba(173, 230, 246, 0.3);
+}
+
+@keyframes shimmer {
+  0% { background-position: 0%; }
+  100% { background-position: 300%; }
+}
+
+/* Tiny spark flashes that appear randomly */
+@keyframes sparkle {
+  0%, 100% { text-shadow: 0 0 8px rgba(179, 226, 239, 0.4), 0 0 15px rgba(238, 234, 243, 0.2); }
+  50% { text-shadow: 0 0 20px rgba(182, 245, 245, 0.8), 0 0 35px rgba(250, 243, 253, 0.4); }
+}
+
+/* Subtle shimmer wave animation for subtitle */
+.hero-subtitle {
+  font-size: 20px;
+  color: #bfc9e4;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #b8eaff, #ffffff, #b8eaff);
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 8s linear infinite;
+  opacity: 0.9;
+}
+
+/* ================================
+   GLOWING BUTTONS
+================================ */
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+
+.about-section, .testimonials, .cta-section {
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.about-section h2,
+.testimonials h2,
+.cta-section h2 {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.section-subtext {
+  color: var(--text-muted);
+  max-width: 800px;
+  margin: 0 auto 50px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.about-card {
+  background: rgba(14, 22, 39, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  padding: 30px;
+  color: var(--text-muted);
+  transition: 0.3s;
+}
+.about-card:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-5px);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.testimonial-card {
+  background: rgba(14, 22, 39, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  padding: 30px;
+  font-style: italic;
+  color: var(--text-muted);
+  transition: 0.3s ease;
+}
+.testimonial-card:hover {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 20px rgba(0, 196, 255, 0.1);
+}
+
+.testimonial-card span {
+  display: block;
+  margin-top: 15px;
+  font-size: 14px;
+  color: var(--accent-secondary);
+  font-weight: 600;
+}
+
+.cta-section {
+  background: radial-gradient(ellipse at center, rgba(0, 196, 255, 0.08), transparent);
+}
+
+.cta-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-content p {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  font-size: 18px;
+}
+</style>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+</style>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="dash.html" class="nav-link">Dashboard</a>
+                 <a href="twin.html" class="nav-link active">AI Twin</a>
+                  <a href="features.html" class="nav-link">Features</a>
+                 <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-link button-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+<section class="hero" 
+    style="position: relative; 
+           height: 100vh; 
+           display: flex; 
+           align-items: center; 
+           justify-content: center; 
+           text-align: center; 
+           overflow: hidden; 
+           color: #fff; 
+           background: url('images/human.jpeg') center center / cover no-repeat;">
+    
+    <div class="hero-content" style="position: relative; z-index: 0.1;">
+        <h1 class="hero-title">Immortalize Your Mind</h1>
+        <p class="hero-subtitle">
+            Build your AI twin to capture your mind and memories eternally.
+        </p>
+        <div class="hero-buttons">
+
+            <a href="features.html" class="btn btn-primary">Explore Features</a>
+             <a href="identity.html" class="btn btn-secondary">Check Your Identity</a>
+
+        </div>
+    </div>
+
+</section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <h2>Redefining Digital Consciousness</h2>
+            <p class="section-subtext">
+                ChroniTwin is not just an AI — it’s an evolution of your identity. 
+                Powered by cognitive modeling, emotional mapping, and ethical AI, 
+                your twin learns, grows, and reflects your true self across time.
+            </p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🧩 Adaptive Intelligence</h3>
+                    <p>ChroniTwin continuously learns from your experiences and interactions, 
+                       adapting to your values and evolving perspective.</p>
+                </div>
+                <div class="about-card">
+                    <h3>🔒 Conscious Privacy</h3>
+                    <p>Your memories are encrypted, distributed, and never owned by anyone but you. 
+                       Every byte is protected under ethical transparency.</p>
+                </div>
+                <div class="about-card">
+                    <h3>⚡ Legacy Mode</h3>
+                    <p>Preserve your consciousness across generations. Your legacy remains alive 
+                       through a secure, guided digital continuum.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Features Preview -->
+    <section class="features-preview">
+        <div class="container">
+            <h2>Core Capabilities</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Cognitive Twin</h3>
+                    <p>Your AI self that evolves with your thoughts and experiences.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Life Graph</h3>
+                    <p>Visualize your beliefs, values, and personal growth journey.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Memory Vault</h3>
+                    <p>Securely preserve your life's most precious moments and memories.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Ethical Vault</h3>
+                    <p>Your data stays yours with transparent, blockchain-backed security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Trusted by Visionaries</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>“ChroniTwin gave me a mirror into my own evolution — 
+                       it’s like talking to the version of myself from tomorrow.”</p>
+                    <span>- A Consciousness Researcher</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>“Finally, a technology that respects identity and privacy equally. 
+                       My data truly feels like it belongs to me.”</p>
+                    <span>- AI Ethicist</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>“The experience is profound — it’s not just memory storage, 
+                       it’s an archive of human emotion.”</p>
+                    <span>- Neuro Interface Engineer</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2>Begin Your Conscious Journey Today</h2>
+            <p>Build your own ChroniTwin and preserve your story forever — ethically, intelligently, securely.</p>
+            <a href="dash.html" class="btn btn-primary">View Dashboard</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>ChroniTwin</h4>
+                    <p>Preserve, Reflect, Evolve</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="ethics.html">Ethics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="support.html">Help Center</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>🧠 2025 ChroniTwin. All consciousness preserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo Dialogue - Talk to Your Twin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+          
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="echo-dialogue.html" class="nav-link active">Echo Chat</a>
+                <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+<div class="dashboard-container">
+        <aside class="sidebar">
+            
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="profile.html" class="sidebar-link ">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link">Journal</a>
+            <a href="insights.html" class="sidebar-link">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link">Analytics</a>
+            <a href="reports.html" class="sidebar-link">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+
+        <main class="main-content chat-container">
+            <div class="chat-header">
+                <h1>Echo Dialogue</h1>
+                <p>Converse with your AI twin and explore deeper insights about yourself</p>
+            </div>
+
+            <div class="chat-window" id="chatWindow">
+                <div class="message ai">
+                    <div class="message-avatar">🧠</div>
+                    <div class="message-content">
+                        Hello! I'm your ChroniTwin. I've analyzed your memories and patterns. What would you like to explore today?
+                    </div>
+                </div>
+
+                <div class="message ai">
+                    <div class="message-avatar">🧠</div>
+                    <div class="message-content">
+                        I noticed interesting patterns in your recent reflections. Your growth has been remarkable lately.
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chatInput" placeholder="Ask your twin anything..." />
+                    <button class="send-btn" onclick="sendMessage()">→</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+    <script>
+        function logout() {
+            window.AuthManager.logout();
+            window.location.href = 'index.html';
+        }
+
+        const chatWindow = document.getElementById('chatWindow');
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            appendMessage('user', message);
+            input.value = '';
+
+            const token = window.AuthManager?.getToken?.();
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const loadingMsg = document.createElement('div');
+            loadingMsg.className = 'message ai';
+            loadingMsg.id = 'aiLoadingMessage';
+            loadingMsg.innerHTML = `
+                <div class="message-avatar">🧠</div>
+                <div class="message-content" style="opacity: 0.6;">Twin is reflecting...</div>
+            `;
+            chatWindow.appendChild(loadingMsg);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ message })
+                });
+                const result = await response.json();
+                
+                const loader = document.getElementById('aiLoadingMessage');
+                if (loader) loader.remove();
+
+                if (result.success) {
+                    appendMessage('ai', result.response);
+                } else {
+                    appendMessage('ai', "My neural link is currently fluctuating. Error: " + result.message);
+                }
+            } catch (err) {
+                const loader = document.getElementById('aiLoadingMessage');
+                if (loader) loader.remove();
+                appendMessage('ai', "Connection failed. Please check if backend is online.");
+            }
+        }
+
+        function appendMessage(sender, text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+            if (sender === 'user') {
+                msgDiv.innerHTML = `
+                    <div class="message-content">${text}</div>
+                    <div class="message-avatar">👤</div>
+                `;
+            } else {
+                msgDiv.innerHTML = `
+                    <div class="message-avatar">🧠</div>
+                    <div class="message-content">${text}</div>
+                `;
+            }
+            chatWindow.appendChild(msgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        async function loadChatHistory() {
+            const token = window.AuthManager?.getToken?.();
+            if (!token) return;
+
+            try {
+                const response = await fetch('/api/chat/history', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const history = await response.json();
+                if (history && history.length > 0) {
+                    chatWindow.innerHTML = ''; // clear initial hello
+                    history.forEach(c => {
+                        appendMessage(c.sender, c.message);
+                    });
+                }
+            } catch (err) {
+                console.error("Failed to load chat history:", err);
+            }
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        window.addEventListener('load', async () => {
+            const user = window.AuthManager?.getCurrentUser?.();
+            const token = window.AuthManager?.getToken?.();
+            if (!user || !token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            await loadChatHistory();
+        });
+    </script>
+</body>
+</html>

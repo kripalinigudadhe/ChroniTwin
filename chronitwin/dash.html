@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - ChroniTwin</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ===========================
+       DASHBOARD CORE STYLES
+    ============================ */
+    .dashboard-container {
+      margin-top: 100px;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .dashboard-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto 80px auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .dashboard-hero h1 {
+      font-size: 49px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+      text-align: left;
+      margin-right: 35px;
+    }
+
+    .dashboard-hero p {
+      color: var(--text-muted);
+      font-size: 19px;
+      line-height: 1.7;
+      text-align: left;
+      max-width: 670px;
+    }
+
+    .brain-image {
+      flex-shrink: 0;
+      position: relative;
+      animation: floatUpDown 5s ease-in-out infinite;
+    }
+
+    .brain-image img {
+      width: 320px;
+      height: auto;
+      filter: drop-shadow(0 0 25px #3a80f6) brightness(1.3);
+      animation: glowPulse 3s ease-in-out infinite alternate;
+      border-radius: 50%;
+    }
+
+    @keyframes glowPulse {
+      0% { filter: drop-shadow(0 0 10px #3a80f6) brightness(1.1); }
+      100% { filter: drop-shadow(0 0 30px #4d89f1) brightness(1.5); }
+    }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .dashboard-flex {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      align-items: stretch;
+      flex-wrap: wrap;
+      max-width: 1200px;
+    }
+
+    .stat-card, .insight-box, .recent-activities {
+      flex: 1;
+      min-width: 300px;
+      background: rgba(14, 22, 39, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 196, 255, 0.1);
+    }
+
+    .stat-card:hover, .insight-box:hover, .recent-activities:hover {
+      border-color: var(--accent-secondary);
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(0, 196, 255, 0.25);
+    }
+
+    .stat-card h3 { color: var(--accent-primary); margin-bottom: 10px; font-size: 20px; }
+    .stat-value { font-size: 42px; font-weight: 700; color: var(--accent-secondary); }
+    .insight-box h3 { color: var(--accent-secondary); margin-bottom: 10px; }
+    .insight-box p { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+    .recent-activities h3 { color: var(--accent-primary); margin-bottom: 15px; }
+
+    .activity-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+    .activity-card:hover { background: rgba(255, 191, 0, 0.05); border-color: var(--accent-primary); }
+    .activity-card strong { color: var(--accent-primary); }
+    .activity-card p { font-size: 14px; color: var(--text-muted); margin-top: 5px; }
+
+    /* ===========================
+       NEW SECTIONS BELOW
+    ============================ */
+
+    .section {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 40px;
+      background: rgba(20, 30, 50, 0.6);
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 0 30px rgba(0, 196, 255, 0.1);
+    }
+
+    .section h2 {
+      font-size: 36px;
+      color: var(--accent-primary);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .section p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .metric-grid, .timeline, .growth-insights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .metric-box, .timeline-item, .growth-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      flex: 1;
+      min-width: 280px;
+      transition: 0.3s;
+    }
+
+    .metric-box:hover, .timeline-item:hover, .growth-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 25px rgba(0, 196, 255, 0.2);
+    }
+
+    .metric-box h4, .timeline-item h4, .growth-card h4 {
+      color: var(--accent-secondary);
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .metric-box p, .timeline-item p, .growth-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .dashboard-hero { flex-direction: column; text-align: center; }
+      .brain-image img { width: 250px; margin-top: 20px; }
+      .dashboard-flex, .metric-grid, .timeline, .growth-insights { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+   <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="dash.html" class="nav-link">Dashboard</a>
+                 <a href="twin.html" class="nav-link active">AI Twin</a>
+                  <a href="features.html" class="nav-link">Features</a>
+                 <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-link button-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Dashboard Hero -->
+  <div class="dashboard-container">
+    <div class="dashboard-hero">
+      <div>
+        <h1>Your Conscious Dashboard</h1>
+        <p>Reflect on your emotional balance, growth, and evolving memory pattern — your AI twin learns as you do.</p>
+      </div>
+      <div class="brain-image">
+        <img src="images/brainglow.png" alt="AI Brain">
+      </div>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="dashboard-flex">
+      <div class="stat-card"><h3>Emotional Intelligence</h3><div class="stat-value">82</div></div>
+      <div class="stat-card"><h3>Memories Preserved</h3><div class="stat-value">23</div></div>
+      <div class="stat-card"><h3>Growth Index</h3><div class="stat-value">94%</div></div>
+      <div class="insight-box">
+        <h3>AI Reflection</h3>
+        <p>🧩 You’ve entered a reflective phase — emotional tone shifted toward calm introspection. Journaling may deepen pattern recognition.</p>
+      </div>
+      <div class="recent-activities">
+        <h3>Recent Echoes</h3>
+        <div class="activity-card"><strong>Memory Added</strong><p>“Morning Walk — Calm Clarity” • Oct 29, 2025</p></div>
+        <div class="activity-card"><strong>Journal Entry</strong><p>“Embracing Stillness” • Oct 28, 2025</p></div>
+        <div class="activity-card"><strong>AI Insight</strong><p>Emotional sync with past reflections reached 92%</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Section 1: Mind Metrics -->
+  <section class="section">
+    <h2>Mind Metrics Overview</h2>
+    <p>Your neural patterns reveal the rhythm of your consciousness — here’s how your mind evolves through time.</p>
+    <div class="metric-grid">
+      <div class="metric-box">
+        <h4>Focus Consistency</h4>
+        <p>Tracked through your reflection entries, your focus improved by 15% in the last month, showing enhanced mindfulness and presence.</p>
+      </div>
+      <div class="metric-box">
+        <h4>Emotional Stability</h4>
+        <p>Weekly emotional variance reduced by 22%, indicating better self-regulation and reduced impulsive responses.</p>
+      </div>
+      <div class="metric-box">
+        <h4>Dream Recall Index</h4>
+        <p>Memories from dream reflections have increased accuracy — your subconscious awareness integration is accelerating.</p>
+      </div>
+    </div>
+  </section>
+ <!-- New Section 2: Memory Timeline -->
+<section class="section">
+  <h2>Memory Timeline</h2>
+  <p>Each preserved echo captures a fragment of your evolving identity — here’s your recent cognitive journey.</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h4>🧠 October 30</h4>
+      <p>AI processed your morning reflection and identified gratitude resonance in 83% of your entries.</p>
+    </div>
+    <div class="timeline-item">
+      <h4>🌙 October 28</h4>
+      <p>Dream entry “Echoes of Calm” revealed recurring symbols tied to emotional healing.</p>
+    </div>
+    <div class="timeline-item">
+      <h4>🌤 October 25</h4>
+      <p>Your daily journal entries reached a 7-day consistency streak — well done on maintaining conscious tracking.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- New Section 3: Cognitive Growth Insights -->
+  <section class="section">
+    <h2>Cognitive Growth Insights</h2>
+    <p>AI-generated goals and reflections to help you evolve toward greater coherence between mind and memory.</p>
+    <div class="growth-insights">
+      <div class="growth-card"><h4>Next Focus Point</h4><p>Integrate gratitude journaling for 5 minutes daily to maintain emotional equilibrium and empathy levels.</p></div>
+      <div class="growth-card"><h4>Predicted Growth Trajectory</h4><p>Based on current metrics, your cognitive depth index is set to rise by 18% within the next quarter.</p></div>
+      <div class="growth-card"><h4>Reflection Reminder</h4><p>Your subconscious patterns are becoming more self-referential. Take time to revisit older memories weekly.</p></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section"><h4>ChroniTwin</h4><p>Preserve • Reflect • Evolve</p></div>
+        <div class="footer-section">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="support.html">Help</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>🧠 2025 ChroniTwin. All consciousness preserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/particles.js"></script>
+</body>
+</html>

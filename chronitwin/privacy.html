@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy & Data Ethics - ChroniTwin</title>
+  <link rel="stylesheet" href="css/style.css" />
+ <style>
+  /* Layout Structure */
+
+  .main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;  /* centers horizontally */
+    align-items: flex-start;  /* aligns vertically at top */
+    padding: 10px;
+    margin-left: 230px;       /* avoids overlap with sidebar */
+  }
+
+  /* Main Container */
+  .privacy-container {
+    margin-top: 10px;
+    padding: 35px;
+  }
+
+  .privacy-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .privacy-header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .privacy-content {
+    text-align: left; /* content itself remains left-aligned within centered container */
+  }
+
+  /* Section Styling */
+  .section {
+    background: rgba(14, 22, 39, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+  }
+
+  .section:hover {
+    border-color: var(--accent-secondary);
+    box-shadow: 0 0 30px rgba(0, 196, 255, 0.1);
+  }
+
+  .section h2 {
+    color: var(--accent-primary);
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  .section h3 {
+    color: var(--accent-secondary);
+    margin-top: 15px;
+    margin-bottom: 8px;
+  }
+
+  .section p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 15px;
+  }
+
+  /* Lists */
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  ul li {
+    padding-left: 25px;
+    margin-bottom: 10px;
+    position: relative;
+    color: var(--text-muted);
+  }
+
+  ul li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent-secondary);
+    font-weight: bold;
+  }
+
+  .highlight {
+    background: rgba(58, 128, 246, 0.1);
+    padding: 20px;
+    border-left: 4px solid var(--accent-primary);
+    border-radius: 5px;
+    margin: 20px 0;
+  }
+</style>
+
+
+</head>
+<body>
+  <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+          
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="privacy.html" class="nav-link active">Privacy</a>
+        <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <canvas id="particleCanvas"></canvas>
+
+<div class="dashboard-container">
+        <aside class="sidebar">
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="profile.html" class="sidebar-link active">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link">Journal</a>
+            <a href="insights.html" class="sidebar-link">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link">Analytics</a>
+            <a href="reports.html" class="sidebar-link">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+
+    <!-- Main Privacy Section -->
+    <main class="main-content">
+      <div class="privacy-container">
+        <div class="privacy-header">
+          <h1>Privacy & Data Ethics</h1>
+          <p style="color: var(--text-muted); font-size: 18px;">Your consciousness is sacred. Here's how we protect it.</p>
+        </div>
+
+        <div class="privacy-content">
+          <div class="section">
+            <h2>Our Privacy Commitment</h2>
+            <p>ChroniTwin is built on a foundation of user privacy and data protection. Your consciousness data—your memories, thoughts, and identity—is yours alone. We serve as custodians, not owners.</p>
+            <div class="highlight">
+              <strong>Core Principle:</strong> Your data is your property. You have complete ownership, control, and the right to delete it at any time.
+            </div>
+          </div>
+
+          <div class="section">
+            <h2>Data Encryption & Security</h2>
+            <h3>End-to-End Encryption</h3>
+            <p>All your memories and conversations are encrypted using military-grade AES-256 encryption.</p>
+            <h3>Distributed Storage</h3>
+            <p>Your encrypted data is stored across blockchain nodes for resilience.</p>
+            <h3>Regular Security Audits</h3>
+            <p>We conduct independent audits quarterly to ensure robust protection.</p>
+          </div>
+
+          <div class="section">
+            <h2>Your Rights</h2>
+            <ul>
+              <li>Access, download, or delete your data anytime</li>
+              <li>Full transparency into how AI interacts with your data</li>
+              <li>Control over visibility: public, private, or invite-only</li>
+              <li>Export your consciousness data securely</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h2>Ethical AI Guidelines</h2>
+            <ul>
+              <li>No AI training on user data without consent</li>
+              <li>No data monetization or sharing</li>
+              <li>Transparency in algorithmic behavior</li>
+              <li>Bias detection and routine audits</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h2>Contact Us</h2>
+            <p>Questions about your privacy? Email us at <strong>privacy@ChroniTwin.ai</strong></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/particles.js"></script>
+  <script>
+    function logout() {
+      window.AuthManager.logout();
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

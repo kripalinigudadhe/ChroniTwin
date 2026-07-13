@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Identity Learning Engine - ChroniTwin</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    /* =============================== */
+    /*  PAGE STRUCTURE + BACKGROUND   */
+    /* =============================== */
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--text-primary);
+    }
+
+    .page-section {
+      margin-top: 100px;
+      padding: 60px 20px;
+    }
+
+    .section-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      text-align: center;
+      
+    }
+
+    .page-header h1 {
+      font-size: 50px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 100px;
+    }
+
+    /* =============================== */
+    /*  IDENTITY FEATURE CARDS        */
+    /* =============================== */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 70px;
+    }
+
+    .feature-card {
+      background: rgba(15, 25, 40, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 30px 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 25px rgba(0, 196, 255, 0.2);
+      transform: translateY(-5px);
+    }
+
+    .feature-card i {
+      font-size: 40px;
+      color: var(--accent-secondary);
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      color: var(--accent-primary);
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* =============================== */
+    /*  IDENTITY VISUALIZATION BLOCK  */
+    /* =============================== */
+    .identity-visual {
+      margin: 80px auto;
+      text-align: center;
+      max-width: 1100px;
+      background: linear-gradient(145deg, rgba(15,25,40,0.6), rgba(20,30,50,0.7));
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    }
+
+    .identity-visual h2 {
+      color: var(--accent-primary);
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .growth-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      height: 160px;
+      margin-top: 30px;
+      gap: 25px;
+    }
+
+    .bar {
+      flex: 1;
+      background: var(--accent-secondary);
+      border-radius: 10px;
+      animation: pulseBar 3s infinite ease-in-out alternate;
+    }
+
+    @keyframes pulseBar {
+      0% { opacity: 0.6; transform: scaleY(0.7); }
+      100% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* =============================== */
+    /*  MISSION REFLECTION PANEL      */
+    /* =============================== */
+    .mission-statement {
+      margin: 90px auto;
+      max-width: 1050px;
+      background: rgba(15, 25, 40, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .mission-statement h3 {
+      color: var(--accent-secondary);
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .mission-statement p {
+      color: var(--text-muted);
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+
+    /* =============================== */
+    /*  FOOTER                        */
+    /* =============================== */
+    footer {
+      margin-top: 0;
+    }
+    /* ================================
+   ECHOVAULT STATS HERO SECTION
+================================ */
+.stats-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+  margin: 80px auto;
+  max-width: 1100px;
+  background: rgba(14, 22, 39, 0.65);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 180, 255, 0.08);
+  position: relative;
+  z-index: 2;
+}
+
+.stats-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 40px;
+}
+
+.stats-left {
+  flex: 1;
+  min-width: 320px;
+  text-align: left;
+}
+
+.stats-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #00b4ff, #66ccff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+.stats-desc {
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  max-width: 600px;
+}
+
+.stats-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.small-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 15px 25px;
+  transition: 0.3s;
+  flex: 1;
+  min-width: 160px;
+  text-align: center;
+}
+
+.small-card:hover {
+  border-color: var(--accent-secondary);
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0, 196, 255, 0.2);
+}
+
+.small-card h4 {
+  color: #82cfff;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.small-value {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.stats-right {
+  flex: 0.8;
+  min-width: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stats-right canvas {
+  max-width: 340px;
+  filter: drop-shadow(0 0 25px rgba(0, 180, 255, 0.25));
+}
+
+/* Responsive Fix */
+@media (max-width: 900px) {
+  .stats-hero-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .stats-left {
+    text-align: center;
+  }
+  .stats-title {
+    font-size: 36px;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+   <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link ">Home</a>
+                <a href="dash.html" class="nav-link">Dashboard</a>
+                 <a href="identity.html" class="nav-link active">Identity</a>
+                  <a href="features.html" class="nav-link">Features</a>
+                 <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-link button-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <section class="page-section">
+    <div class="section-container">
+      <div class="page-header">
+        <h1>Identity Learning Engine</h1>
+        <p>Preserve your evolving mind — where memory meets consciousness.</p>
+      </div>
+
+      <!-- Core Identity Cards -->
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="ri-brain-line"></i>
+          <h3>Behavioral Learning</h3>
+          <p>Your twin observes daily patterns — habits, tone, and lifestyle — to build an evolving behavioral fingerprint unique to you.</p>
+        </div>
+        <div class="feature-card">
+          <i class="ri-emotion-line"></i>
+          <h3>Emotion Recognition</h3>
+          <p>Analyses your communication style and reactions to identify emotions, improving empathy alignment and adaptive memory mapping.</p>
+        </div>
+        <div class="feature-card">
+          <i class="ri-database-2-line"></i>
+          <h3>Memory Graph</h3>
+          <p>Creates a time-based graph connecting your memories, reflections, and emotional changes in a visual digital timeline.</p>
+        </div>
+        <div class="feature-card">
+          <i class="ri-rocket-2-line"></i>
+          <h3>Growth Modeling</h3>
+          <p>Tracks your cognitive and emotional evolution, identifying personality drift and growth trends using NLP-based analysis.</p>
+        </div>
+      </div>
+
+        <section class="section stats-hero">
+  <div class="stats-hero-inner">
+    <!-- Left: Heading, paragraph, small stat cards -->
+    <div class="stats-left">
+      <h2 class="stats-title">Memory Reconstruction Stats</h2>
+      <p class="stats-desc">
+        EchoVault reconstructs memories using multimodal AI and secures each reflection on the blockchain.
+        Visual summary below shows total reconstructions, generated reflections and secure entries percentage.
+      </p>
+
+      <div class="stats-cards">
+        <div class="small-card">
+          <h4>Memories Restored</h4>
+          <div class="small-value">128</div>
+        </div>
+        <div class="small-card">
+          <h4>AI Reflections</h4>
+          <div class="small-value">412</div>
+        </div>
+        <div class="small-card">
+          <h4>Secure Entries</h4>
+          <div class="small-value">95%</div>
+        </div>
+      </div>
+
+      <div class="insight-box" style="margin-top:18px; text-align:left;">
+        <h4 style="color:var(--accent-secondary); margin-bottom:8px;font-size: 24px;margin-left: 7px;">AI Insight</h4>
+        <p style="color:var(--text-muted); margin:0;">
+        Your emotional recall graph shows increased clarity in positive memories — identity cohesion improving steadily.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Pie chart -->
+    <div class="stats-right">
+      <canvas id="memoryPie" width="340" height="340" aria-label="Memory stats pie chart"></canvas>
+    </div>
+  </div>
+</section> 
+      <!-- Visualization Section -->
+      <div class="identity-visual">
+        <h2>🧬 Your Identity Growth Over Time</h2>
+        <p>Each decision, emotion, and reflection strengthens your cognitive identity. Your twin maps these transformations to visualize growth.</p>
+        <div class="growth-bar">
+          <div class="bar" style="height: 40%;"></div>
+          <div class="bar" style="height: 70%;"></div>
+          <div class="bar" style="height: 90%;"></div>
+          <div class="bar" style="height: 60%;"></div>
+          <div class="bar" style="height: 80%;"></div>
+        </div>
+      </div>
+
+      
+      <!-- Mission Reflection Section -->
+      <div class="mission-statement">
+        <h3>Our Mission</h3>
+        <p>To merge human intuition with artificial intelligence — empowering every individual to create a conscious digital twin that mirrors their emotions, memories, and growth. ChroniTwin’s mission is to redefine self-understanding through ethical AI reflection and cognitive preservation.</p>
+      </div>
+    </div>
+  </section>
+
+   <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>ChroniTwin</h4>
+                    <p>Preserve, Reflect, Evolve</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="ethics.html">Ethics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="support.html">Help</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>🧠 2025 ChroniTwin. All consciousness preserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Chart.js + styled EchoVault Chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+<script>
+  (function() {
+    const memoriesRestored = 128;
+    const aiReflections = 412;
+    const secureEntries = 95;
+
+    const secureScaled = Math.round(secureEntries * 2.5);
+    const ctx = document.getElementById('memoryPie').getContext('2d');
+
+    // Gradients — adjusted to your accent palette
+    const gradient1 = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient1.addColorStop(0, 'rgba(58, 128, 246, 0.95)');   // accent-primary
+    gradient1.addColorStop(1, 'rgba(0, 196, 255, 0.85)');   // accent-secondary
+
+    const gradient2 = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient2.addColorStop(0, 'rgba(0, 196, 255, 0.9)');    // accent-secondary
+    gradient2.addColorStop(1, 'rgba(138, 239, 255, 0.8)');  // accent-glow
+
+    const gradient3 = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient3.addColorStop(0, 'rgba(138, 239, 255, 0.9)');  // accent-glow
+    gradient3.addColorStop(1, 'rgba(230, 236, 255, 0.95)'); // text-primary tone
+
+    const data = {
+      labels: ['Memories Restored', 'AI Reflections', 'Secure Entries'],
+      datasets: [{
+        data: [memoriesRestored, aiReflections, secureScaled],
+        backgroundColor: [gradient1, gradient2, gradient3],
+        borderColor: 'rgba(255,255,255,0.1)',
+        borderWidth: 2,
+        hoverOffset: 18,
+      }]
+    };
+
+    const options = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#e6ecff',
+            font: { size: 13, weight: '500' },
+            boxWidth: 12,
+            padding: 15
+          }
+        },
+        title: {
+          display: true,
+          text: 'EchoVault Cognitive Overview',
+          color: '#8aefff',
+          font: { size: 17, weight: '600' },
+          padding: { top: 6, bottom: 8 }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(10, 25, 50, 0.9)',
+          borderColor: 'rgba(0, 196, 255, 0.3)',
+          borderWidth: 1,
+          titleColor: '#8aefff',
+          bodyColor: '#e6ecff',
+          callbacks: {
+            label: function(context) {
+              const label = context.label || '';
+              const value = context.raw;
+              if (label === 'Secure Entries') return label + ': ' + secureEntries + '%';
+              return label + ': ' + value;
+            }
+          }
+        }
+      },
+      animation: {
+        animateRotate: true,
+        animateScale: true,
+        duration: 1700,
+        easing: 'easeInOutQuart'
+      }
+    };
+
+    new Chart(ctx, { type: 'doughnut', data, options });
+  })();
+</script>
+
+  <script src="js/main.js"></script>
+  <script src="js/particles.js"></script>
+
+</body>
+</html>

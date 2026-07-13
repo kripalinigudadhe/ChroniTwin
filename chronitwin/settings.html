@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - ChroniTwin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .settings-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 0;
+            min-height: 100vh;
+            margin-top: 70px;
+        }
+
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 30px 20px;
+            position: fixed;
+            left: 0;
+            top: 70px;
+            width: 250px;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .settings-section {
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .settings-section h2 {
+            color: var(--accent-primary);
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .setting-label {
+            flex: 1;
+        }
+
+        .setting-label strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+
+        .setting-description {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .toggle-switch {
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+            background: var(--border-color);
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--accent-secondary);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s ease;
+        }
+
+        .toggle-switch.active::after {
+            left: 24px;
+        }
+
+        .select-wrapper {
+            background: rgba(14, 22, 39, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .select-wrapper select {
+            background: transparent;
+            border: none;
+            padding: 8px 12px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .select-wrapper select:focus {
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+          
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="settings.html" class="nav-link active">Settings</a>
+                <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+          
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link">Overview</a>
+            <a href="profile.html" class="sidebar-link ">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link">Journal</a>
+            <a href="insights.html" class="sidebar-link">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link">Analytics</a>
+            <a href="reports.html" class="sidebar-link">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link active">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+        <main class="main-content">
+            <div style="margin-bottom: 40px;">
+                <h1>Settings & Preferences</h1>
+                <p style="color: var(--text-muted);">Customize your ChroniTwin experience</p>
+            </div>
+
+            <div class="settings-section">
+                <h2>Display</h2>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>Dark Mode</strong>
+                        <p class="setting-description">Enable dark theme for comfortable viewing</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>Animations</strong>
+                        <p class="setting-description">Enable smooth transitions and effects</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>Font Size</strong>
+                        <p class="setting-description">Adjust text size for readability</p>
+                    </div>
+                    <div class="select-wrapper">
+                        <select>
+                            <option>Small</option>
+                            <option selected>Normal</option>
+                            <option>Large</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>Privacy & Data</h2>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>Public Profile</strong>
+                        <p class="setting-description">Allow others to view your public profile</p>
+                    </div>
+                    <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>Data Backup</strong>
+                        <p class="setting-description">Automatically backup your memories</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>Activity Analytics</strong>
+                        <p class="setting-description">Share anonymized usage patterns for improvement</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>Notifications</h2>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>AI Insights</strong>
+                        <p class="setting-description">Receive daily reflections from your twin</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>Memory Reminders</strong>
+                        <p class="setting-description">Get reminded of important memories</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>System Updates</strong>
+                        <p class="setting-description">Be notified about new features</p>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>Danger Zone</h2>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <strong>Reset All Settings</strong>
+                        <p class="setting-description">Restore all settings to default values</p>
+                    </div>
+                    <button style="padding: 8px 16px; background: rgba(255, 51, 102, 0.2); border: 1px solid #FF3366; color: #FF3366; border-radius: 6px; cursor: pointer; transition: all 0.3s ease; font-weight: 600;" onmouseover="this.style.boxShadow='0 0 20px rgba(255, 51, 102, 0.5)'" onmouseout="this.style.boxShadow='none'">Reset</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+    <script>
+        function logout() {
+            window.AuthManager.logout();
+            window.location.href = 'index.html';
+        }
+
+        async function saveSettings() {
+            const switches = document.querySelectorAll('.toggle-switch');
+            if (switches.length < 3) return;
+            
+            const aiInsights = switches[0].classList.contains('active');
+            const memoryReminders = switches[1].classList.contains('active');
+            const systemUpdates = switches[2].classList.contains('active');
+
+            const token = window.AuthManager?.getToken?.();
+            if (!token) return;
+
+            try {
+                await fetch('/api/settings', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ aiInsights, memoryReminders, systemUpdates })
+                });
+            } catch (err) {
+                console.error("Failed to save settings:", err);
+            }
+        }
+
+        async function toggleSwitch(element) {
+            element.classList.toggle('active');
+            await saveSettings();
+        }
+
+        window.addEventListener('load', async () => {
+            const user = window.AuthManager?.getCurrentUser?.();
+            const token = window.AuthManager?.getToken?.();
+            if (!user || !token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/settings', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                if (result.success) {
+                    const switches = document.querySelectorAll('.toggle-switch');
+                    if (switches.length >= 3) {
+                        if (result.settings.aiInsights) switches[0].classList.add('active');
+                        else switches[0].classList.remove('active');
+                        
+                        if (result.settings.memoryReminders) switches[1].classList.add('active');
+                        else switches[1].classList.remove('active');
+                        
+                        if (result.settings.systemUpdates) switches[2].classList.add('active');
+                        else switches[2].classList.remove('active');
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to load settings:", err);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo Dashboard - ChroniTwin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+    .logo {
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 52px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 32px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}
+.logout-btn {
+  background: linear-gradient(135deg, #2563eb, #1e40af); /* elegant blue gradient */
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+.logout-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(37, 99, 235, 0.8);
+}
+
+.logout-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.6);
+}
+
+</style>
+          
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <a href="index.html" class="nav-link" onclick="logout()">Logout</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+<div class="dashboard-container">
+        <aside class="sidebar">
+             
+            <h3>Dashboard</h3>
+            <a href="dashboard.html" class="sidebar-link active">Overview</a>
+            <a href="profile.html" class="sidebar-link ">Profile</a>
+            <a href="memory-vault.html" class="sidebar-link">Memory Vault</a>
+            <a href="life-graph.html" class="sidebar-link">Life Graph</a>
+            <a href="journal.html" class="sidebar-link">Journal</a>
+            <a href="insights.html" class="sidebar-link">Insights</a>
+             
+            <h3>Data</h3>
+            <a href="timeline.html" class="sidebar-link">Timeline</a>
+            <a href="analytics.html" class="sidebar-link">Analytics</a>
+            <a href="reports.html" class="sidebar-link">Reports</a>
+            <a href="echo-dialogue.html" class="sidebar-link">Echo Chat</a>
+            
+            <h3>Account</h3>
+            <a href="settings.html" class="sidebar-link">Settings</a>
+            <a href="privacy.html" class="sidebar-link">Privacy</a>
+            <a href="terms.html" class="sidebar-link">Terms</a>
+            <a href="index.html" class="sidebar-link" onclick="logout()">Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Welcome Back</h1>
+                    <p id="userName" style="color: var(--text-muted); margin-top: 5px;"></p>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-title">Emotional Intelligence Score</div>
+                    <div class="emotion-meter">
+                        <div class="emotion-circle" id="emotionScore">75</div>
+                        <div class="emotion-label">
+                            <div id="emotionStatus">Balanced</div>
+                            <small>Based on recent activity</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-title">Quick Stats</div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">Memories</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Journal Entries</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">89%</div>
+                            <div class="stat-label">Growth</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">7</div>
+                            <div class="stat-label">Days Streak</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-title">Today's Summary</div>
+                    <div class="card-content">
+                        <p>📊 <strong>3</strong> new reflections recorded</p>
+                        <p>💭 <strong>5</strong> memories analyzed</p>
+                        <p>📈 Your growth index increased by <strong>12%</strong></p>
+                        <div class="card-insight">
+                            <strong>AI Insight:</strong> You're in a contemplative phase. Consider deep reflection today.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-title">Recent Activities</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div style="padding: 15px; background: rgba(0, 196, 255, 0.1); border-radius: 10px;">
+                        <strong>Memory Added</strong>
+                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">Summer Vacation 2024</p>
+                    </div>
+                    <div style="padding: 15px; background: rgba(138, 239, 255, 0.1); border-radius: 10px;">
+                        <strong>Journal Entry</strong>
+                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">Reflecting on personal growth</p>
+                    </div>
+                    <div style="padding: 15px; background: rgba(0, 255, 136, 0.1); border-radius: 10px;">
+                        <strong>Analysis Complete</strong>
+                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">Consciousness pattern updated</p>
+                    </div>
+                </div>
+            </div>
+            <!-- 🧠 Cognitive Insights Panel -->
+             <br>
+<div class="dashboard-card">
+  <div class="card-title">Cognitive Insights</div>
+  <div class="insight-grid">
+    <div class="insight-item">
+      <h4>Emotional Spectrum</h4>
+      <p>Your emotional expressions this week were <strong>62%</strong> positive, <strong>28%</strong> reflective, and <strong>10%</strong> anxious.</p>
+      <p style="font-size: 13px; color: var(--text-muted);">AI suggests engaging in gratitude journaling to balance reflective moods.</p>
+    </div>
+
+    <div class="insight-item">
+      <h4>Thinking Patterns</h4>
+      <p>Most dominant cognitive type: <strong>Analytical</strong> (43%).</p>
+      <p style="font-size: 13px; color: var(--text-muted);">You're showing increased conceptual depth and logical clarity — consider applying it to creative goals.</p>
+    </div>
+
+    <div class="insight-item">
+      <h4>Memory Recall Rate</h4>
+      <p>Your recall accuracy increased to <strong>91%</strong> this week, up from 78% last week.</p>
+      <p style="font-size: 13px; color: var(--text-muted);">ChroniTwin detected recurring visual patterns linked to happier states of mind.</p>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+    <script>
+        function logout() {
+            window.AuthManager.logout();
+            window.location.href = 'index.html';
+        }
+
+        window.addEventListener('load', async () => {
+            const user = window.AuthManager.getCurrentUser();
+            const token = window.AuthManager.getToken();
+            if (!user || !token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('userName').textContent = `${user.username} • Member since ${new Date(user.createdAt).toLocaleDateString()}`;
+
+            try {
+                const response = await fetch('/api/dashboard/stats', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Update Emotion Score and Status
+                    document.getElementById('emotionScore').textContent = data.emotionalScore;
+                    document.getElementById('emotionStatus').textContent = data.emotionalStatus;
+                    
+                    // Update Quick Stats
+                    const statValues = document.querySelectorAll('.stats-grid .stat-value');
+                    if (statValues.length >= 4) {
+                        statValues[0].textContent = data.memoriesCount;
+                        statValues[1].textContent = data.journalsCount;
+                        statValues[2].textContent = data.growthIndex;
+                        statValues[3].textContent = data.streakDays;
+                    }
+                    
+                    // Update Today's Summary
+                    const summaryStrong = document.querySelectorAll('.dashboard-card:nth-child(3) .card-content p strong');
+                    if (summaryStrong.length >= 3) {
+                        summaryStrong[0].textContent = data.journalsCount; // reflections
+                        summaryStrong[1].textContent = data.memoriesCount;  // memories
+                        summaryStrong[2].textContent = `${data.streakDays > 0 ? data.streakDays * 5 : 0}%`; // growth increase
+                    }
+                    
+                    const aiInsightBox = document.querySelector('.card-insight');
+                    if (aiInsightBox) {
+                        aiInsightBox.innerHTML = `<strong>AI Insight:</strong> ${data.insights.text}`;
+                    }
+
+                    // Update Cognitive Insights Panel
+                    const insightItems = document.querySelectorAll('.insight-item');
+                    if (insightItems.length >= 3) {
+                        // Thinking Patterns
+                        insightItems[1].querySelector('p').innerHTML = `Most dominant cognitive type: <strong>${data.insights.dominantType}</strong> (${data.insights.dominantPct}).`;
+                        
+                        // Memory Recall Rate
+                        insightItems[2].querySelector('p').innerHTML = `Your recall accuracy increased to <strong>${data.insights.memoryRecallRate}</strong> this week.`;
+                    }
+                    
+                    // Update Recent Activities
+                    const activitiesContainer = document.querySelector('.dashboard-card:last-child > div:last-child');
+                    if (activitiesContainer) {
+                        activitiesContainer.innerHTML = '';
+                        data.activities.forEach(act => {
+                            let bg = 'rgba(0, 196, 255, 0.1)'; // default: memory
+                            if (act.type === 'journal') bg = 'rgba(138, 239, 255, 0.1)';
+                            if (act.type === 'system') bg = 'rgba(0, 255, 136, 0.1)';
+                            
+                            const actDiv = document.createElement('div');
+                            actDiv.style.padding = '15px';
+                            actDiv.style.background = bg;
+                            actDiv.style.borderRadius = '10px';
+                            actDiv.innerHTML = `
+                                <strong>${act.title}</strong>
+                                <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">${act.description}</p>
+                            `;
+                            activitiesContainer.appendChild(actDiv);
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to load dashboard statistics:", err);
+            }
+        });
+    </script>
+</body>
+</html>

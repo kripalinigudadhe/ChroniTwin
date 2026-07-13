@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Common Questions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .faq-container {
+            margin-top: 80px;
+            padding: 60px 20px;
+        }
+
+        .faq-hero {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .faq-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .accordion {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
+
+        .accordion-item {
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            background: rgba(14, 22, 39, 0.8);
+        }
+
+        .accordion-header:hover {
+            background: rgba(58, 128, 246, 0.1);
+        }
+
+        .accordion-header.active {
+            background: rgba(58, 128, 246, 0.2);
+            border-bottom: 1px solid var(--accent-secondary);
+        }
+
+        .accordion-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .accordion-icon {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-header.active + .accordion-content {
+            max-height: 500px;
+        }
+
+        .accordion-body {
+            padding: 25px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .faq-hero h1 {
+                font-size: 32px;
+            }
+
+            .accordion-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+  <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="dash.html" class="nav-link">Dashboard</a>
+                <a href="faq.html" class="nav-link active">FAQ's</a>
+                <a href="features.html" class="nav-link">Features</a>
+                 <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-link button-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="faq-container">
+        <div class="faq-hero">
+            <h1>Frequently Asked Questions</h1>
+            <p style="color: var(--text-muted); font-size: 18px;">Find answers to common questions about ChroniTwin</p>
+        </div>
+
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span class="accordion-title">What is a ChroniTwin?</span>
+                    <span class="accordion-icon">⌄</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        A ChroniTwin is an AI-powered digital consciousness that learns from your memories, experiences, and reflections. It captures your unique perspective, values, and patterns of thought, creating a sophisticated representation of your mind that can evolve and interact with you over time.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span class="accordion-title">How is my data protected?</span>
+                    <span class="accordion-icon">⌄</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        Your data is encrypted end-to-end and stored across distributed blockchain nodes. You maintain complete control over who can access your memories and consciousness data. We follow strict privacy protocols and never sell user information.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span class="accordion-title">Can my ChroniTwin exist after I'm gone?</span>
+                    <span class="accordion-icon">⌄</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        Yes. Through our Legacy Mode, your ChroniTwin can continue evolving and serving as a digital representation of your consciousness. Family members or designated guardians can interact with your twin, preserving your wisdom and essence for future generations.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span class="accordion-title">How often should I update my memories?</span>
+                    <span class="accordion-icon">⌄</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        We recommend daily reflections through our Journal feature, weekly memory uploads, and monthly in-depth conversations with your ChroniTwin. However, the frequency is entirely up to you and your personal needs.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span class="accordion-title">What if I want to delete my data?</span>
+                    <span class="accordion-icon">⌄</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        You have complete control and can delete any or all of your data at any time. We provide a simple deletion interface, and your data will be removed from all systems within 30 days. Legacy Mode data requires special authorization.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span class="accordion-title">Is ChroniTwin available offline?</span>
+                    <span class="accordion-icon">⌄</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        Yes. You can download your ChroniTwin for offline use on your personal devices. All conversations and memories sync when you reconnect to the internet.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>ChroniTwin</h4>
+                    <p>Preserve, Reflect, Evolve</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="ethics.html">Ethics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="support.html">Help</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>🧠 2025 ChroniTwin. All consciousness preserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+    <script>
+        function toggleAccordion(header) {
+            header.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

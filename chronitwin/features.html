@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Features - ChroniTwin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .features-container {
+            margin-top: 80px;
+            padding: 60px 20px;
+        }
+
+        .features-hero {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .features-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .features-hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .feature-modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .module-card {
+            background: rgba(14, 22, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 40px rgba(0, 196, 255, 0.3);
+            transform: translateY(-10px);
+        }
+
+        .module-icon {
+            font-size: 54px;
+            margin-bottom: 15px;
+        }
+
+        .module-card h3 {
+            color: var(--accent-primary);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .module-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .feature-list li:before {
+            content: "✓ ";
+            color: var(--accent-secondary);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin: 80px 0 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* ===== Beyond Technology Section ===== */
+.beyond-tech {
+  margin-top: 80px;
+  margin-bottom: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.beyond-tech .module-card {
+  background: rgba(10, 20, 40, 0.7);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  padding: 30px;
+  width: 320px;
+  text-align: center;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px rgba(0, 196, 255, 0.15);
+}
+
+.beyond-tech .module-card:hover {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 35px rgba(0, 196, 255, 0.35);
+  transform: translateY(-8px);
+}
+
+.beyond-tech .module-card h3 {
+  color: var(--accent-primary);
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.beyond-tech .module-card p {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.btn.btn-primary {
+  display: inline-block;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  color: #fff;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 196, 255, 0.3);
+}
+
+.btn.btn-primary:hover {
+  box-shadow: 0 0 25px rgba(0, 196, 255, 0.6);
+  transform: scale(1.05);
+}
+
+/* Fade-in animation for a smooth entrance */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+.fade-in:nth-child(1) { animation-delay: 0.2s; }
+.fade-in:nth-child(2) { animation-delay: 0.4s; }
+.fade-in:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+           <a href="index.html" class="logo">
+    <img src="images/chroni logo.jpeg" alt="ChroniTwin Logo" class="logo-img">
+    <span class="logo-text">ChroniTwin</span>
+</a>
+<style>
+  
+    .logo {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.logo-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.logo-img {
+  width: 65px;     /* reduce this value to make it smaller */
+  height: auto;
+  border-radius: 50%; /* optional: keeps rounded corners */
+  margin-right: 5px;
+  margin-left: 18px;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 40px;  /* reduce text size slightly for better balance */
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}       
+
+</style>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dash.html" class="nav-link">Dashboard</a>
+                <a href="twin.html" class="nav-link active">AI Twin</a>
+                  <a href="features.html" class="nav-link active">Features</a>
+                 <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-link button-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="features-container">
+        <div class="features-hero">
+            <h1>Core Features</h1>
+            <p>Explore the powerful modules that make ChroniTwin your ultimate consciousness platform.</p>
+        </div>
+
+        <div class="section-title">Primary Modules</div>
+        <div class="feature-modules">
+            <div class="module-card">
+                <div class="module-icon">🧠</div>
+                <h3>Cognitive Twin</h3>
+                <p>Your AI-powered digital consciousness that learns and evolves with you.</p>
+                <ul class="feature-list">
+                    <li>Personality learning</li>
+                    <li>Value mapping</li>
+                    <li>Belief documentation</li>
+                    <li>Real-time adaptation</li>
+                </ul>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📊</div>
+                <h3>Life Graph</h3>
+                <p>Visualize your entire existence as an interconnected neural network.</p>
+                <ul class="feature-list">
+                    <li>Experience nodes</li>
+                    <li>Value connections</li>
+                    <li>Belief patterns</li>
+                    <li>Growth trajectories</li>
+                </ul>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">💾</div>
+                <h3>Memory Vault</h3>
+                <p>Securely preserve your life's moments, stories, and milestones.</p>
+                <ul class="feature-list">
+                    <li>Multi-media storage</li>
+                    <li>Date organization</li>
+                    <li>Search & filter</li>
+                    <li>Privacy controls</li>
+                </ul>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🔐</div>
+                <h3>Ethical Vault</h3>
+                <p>Blockchain-backed security ensures your data stays completely yours.</p>
+                <ul class="feature-list">
+                    <li>Encrypted storage</li>
+                    <li>Distributed backup</li>
+                    <li>Access logs</li>
+                    <li>User control</li>
+                </ul>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">💭</div>
+                <h3>Echo Dialogue</h3>
+                <p>Talk directly to your AI twin and explore deeper insights.</p>
+                <ul class="feature-list">
+                    <li>Natural conversations</li>
+                    <li>Deep reflection</li>
+                    <li>AI guidance</li>
+                    <li>Pattern discovery</li>
+                </ul>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📈</div>
+                <h3>Analytics Suite</h3>
+                <p>Track your growth, emotional patterns, and self-evolution.</p>
+                <ul class="feature-list">
+                    <li>Growth metrics</li>
+                    <li>Mood tracking</li>
+                    <li>Trend analysis</li>
+                    <li>Insights reports</li>
+                </ul>
+            </div>
+            <div class="module-card">
+    <div class="module-icon">🪞</div>
+    <h3>Emotion Mirror</h3>
+    <p>Real-time emotion recognition and reflection powered by your AI twin’s empathetic engine.</p>
+    <ul class="feature-list">
+        <li>Sentiment and tone analysis</li>
+        <li>Mood forecasting</li>
+        <li>Emotional memory tracking</li>
+        <li>AI-guided mindfulness prompts</li>
+    </ul>
+</div>
+
+<div class="module-card">
+    <div class="module-icon">🌌</div>
+    <h3>Legacy Archive</h3>
+    <p>Preserve your consciousness for future generations — a digital time capsule that keeps evolving.</p>
+    <ul class="feature-list">
+        <li>Posthumous AI continuation</li>
+        <li>Life-story simulation</li>
+        <li>Voice & memory reconstruction</li>
+        <li>Family interaction mode</li>
+    </ul>
+</div>
+        </div>
+
+        <!-- Beyond Technology Section -->
+<div class="section-title">Beyond Technology</div>
+
+<section class="feature-modules beyond-tech">
+  <div class="module-card fade-in">
+    <div class="module-icon">⚖️</div>
+    <h3>Ethical Intelligence</h3>
+    <p>Understand how ChroniTwin ensures transparency, fairness, and emotional accountability across your AI twin.</p>
+    <a href="ethics.html" class="btn btn-primary">Explore Ethics</a>
+  </div>
+
+  <div class="module-card fade-in">
+    <div class="module-icon">❓</div>
+    <h3>FAQs & Guidance</h3>
+    <p>Get answers about AI consciousness, memory storage, and privacy frameworks within ChroniTwin’s ecosystem.</p>
+    <a href="faq.html" class="btn btn-primary">View FAQs</a>
+  </div>
+
+  <div class="module-card fade-in">
+    <div class="module-icon">🌍</div>
+    <h3>NeuroCommunity</h3>
+    <p>Connect with other users, share experiences, and evolve collectively through emotional intelligence data.</p>
+    <a href="community.html" class="btn btn-primary">Join Community</a>
+  </div>
+</section>
+
+        <div class="section-title">Advanced Capabilities</div>
+        <div class="feature-modules">
+            <div class="module-card">
+                <div class="module-icon">📅</div>
+                <h3>Timeline Visualization</h3>
+                <p>Journey through your life experiences in an interactive timeline.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">✍️</div>
+                <h3>Daily Journal</h3>
+                <p>Document your thoughts, emotions, and daily discoveries.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🌐</div>
+                <h3>Consciousness Map</h3>
+                <p>3D visualization of your neural patterns and thought networks.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">♾️</div>
+                <h3>Legacy Mode</h3>
+                <p>Your ChroniTwin continues evolving and inspiring after your lifetime.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>ChroniTwin</h4>
+                    <p>Preserve, Reflect, Evolve</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="ethics.html">Ethics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="support.html">Help</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>🧠 2025 ChroniTwin. All consciousness preserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/particles.js"></script>
+</body>
+</html>
